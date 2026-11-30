@@ -1,0 +1,3882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi hành trình tăng cân của bé</title>
+
+  <!-- Google Fonts: Be Vietnam Pro tối ưu hoàn hảo cho tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            tealbaby: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Chart.js v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Áp dụng nhanh Dark Mode trước khi vẽ giao diện để tránh nháy sáng -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('baby_tracker_theme_v2') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #f8fafc;
+      --border-main: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --bg-input: #0f172a;
+      --border-main: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* =================================================================== */
+    /* GIAO DIỆN DARK MODE TOÀN DIỆN ([data-theme="dark"])                */
+    /* =================================================================== */
+    [data-theme="dark"] body {
+      background-color: var(--bg-page) !important;
+      color: var(--text-main) !important;
+    }
+    [data-theme="dark"] #loginScreen {
+      background: linear-gradient(135deg, #0f172a 0%, #132238 55%, #0f292a 100%) !important;
+    }
+    [data-theme="dark"] .bg-white,
+    [data-theme="dark"] .bg-white\/90 {
+      background-color: var(--bg-card) !important;
+    }
+    [data-theme="dark"] .bg-white\/95 {
+      background-color: rgba(30, 41, 59, 0.94) !important;
+    }
+    [data-theme="dark"] .bg-slate-50,
+    [data-theme="dark"] .bg-slate-50\/80,
+    [data-theme="dark"] .bg-slate-50\/50,
+    [data-theme="dark"] .bg-slate-50\/40 {
+      background-color: rgba(15, 23, 42, 0.65) !important;
+    }
+    [data-theme="dark"] .bg-slate-100 {
+      background-color: #0f172a !important;
+    }
+    [data-theme="dark"] .bg-slate-200 {
+      background-color: #334155 !important;
+    }
+
+    /* Nền pastel & gradient dịu mắt trong chế độ tối */
+    [data-theme="dark"] .bg-\[\#f0fdfa\],
+    [data-theme="dark"] .bg-\[\#f0fdfa\]\/60 {
+      background-color: rgba(13, 148, 136, 0.16) !important;
+    }
+    [data-theme="dark"] .from-\[\#f0fdfa\] {
+      --tw-gradient-from: rgba(13, 148, 136, 0.22) !important;
+      --tw-gradient-to: rgba(30, 41, 59, 0) !important;
+    }
+    [data-theme="dark"] .from-emerald-50 {
+      --tw-gradient-from: rgba(16, 185, 129, 0.2) !important;
+      --tw-gradient-to: rgba(30, 41, 59, 0) !important;
+    }
+    [data-theme="dark"] .from-indigo-50\/80 {
+      --tw-gradient-from: rgba(99, 102, 241, 0.22) !important;
+      --tw-gradient-to: rgba(30, 41, 59, 0) !important;
+    }
+    [data-theme="dark"] .to-white {
+      --tw-gradient-to: #1e293b !important;
+    }
+    [data-theme="dark"] .bg-emerald-50,
+    [data-theme="dark"] .bg-emerald-50\/80 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+    }
+    [data-theme="dark"] .bg-emerald-100,
+    [data-theme="dark"] .bg-emerald-100\/80 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    [data-theme="dark"] .bg-indigo-50,
+    [data-theme="dark"] .bg-indigo-50\/80,
+    [data-theme="dark"] .bg-indigo-50\/40 {
+      background-color: rgba(99, 102, 241, 0.15) !important;
+    }
+    [data-theme="dark"] .bg-indigo-100,
+    [data-theme="dark"] .bg-indigo-100\/80 {
+      background-color: rgba(99, 102, 241, 0.24) !important;
+    }
+    [data-theme="dark"] .bg-amber-50,
+    [data-theme="dark"] .bg-amber-50\/40,
+    [data-theme="dark"] .bg-amber-50\/70,
+    [data-theme="dark"] .bg-amber-50\/50 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+    [data-theme="dark"] .bg-amber-100,
+    [data-theme="dark"] .bg-yellow-100 {
+      background-color: rgba(245, 158, 11, 0.22) !important;
+    }
+    [data-theme="dark"] .bg-rose-50,
+    [data-theme="dark"] .bg-rose-50\/70,
+    [data-theme="dark"] .bg-rose-50\/50 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+    [data-theme="dark"] .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    [data-theme="dark"] .bg-teal-100 {
+      background-color: rgba(20, 184, 166, 0.22) !important;
+    }
+    [data-theme="dark"] .bg-sky-50,
+    [data-theme="dark"] .bg-sky-50\/40,
+    [data-theme="dark"] .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.18) !important;
+    }
+    [data-theme="dark"] .bg-purple-100 {
+      background-color: rgba(168, 85, 247, 0.22) !important;
+    }
+
+    /* Viền & đường phân cách trong chế độ tối */
+    [data-theme="dark"] .border-slate-100,
+    [data-theme="dark"] .border-slate-200,
+    [data-theme="dark"] .border-slate-200\/80,
+    [data-theme="dark"] .border-slate-200\/90,
+    [data-theme="dark"] .border-slate-200\/70,
+    [data-theme="dark"] .border-slate-300 {
+      border-color: var(--border-main) !important;
+    }
+    [data-theme="dark"] .border-teal-100,
+    [data-theme="dark"] .border-teal-100\/80,
+    [data-theme="dark"] .border-teal-200,
+    [data-theme="dark"] .border-teal-200\/80,
+    [data-theme="dark"] .border-teal-200\/70,
+    [data-theme="dark"] .border-teal-300 {
+      border-color: rgba(45, 212, 191, 0.32) !important;
+    }
+    [data-theme="dark"] .border-emerald-100,
+    [data-theme="dark"] .border-emerald-200,
+    [data-theme="dark"] .border-emerald-200\/70 {
+      border-color: rgba(52, 211, 153, 0.32) !important;
+    }
+    [data-theme="dark"] .border-indigo-100,
+    [data-theme="dark"] .border-indigo-200,
+    [data-theme="dark"] .border-indigo-200\/80,
+    [data-theme="dark"] .border-indigo-200\/70,
+    [data-theme="dark"] .border-indigo-300\/80 {
+      border-color: rgba(129, 140, 248, 0.34) !important;
+    }
+    [data-theme="dark"] .border-amber-200,
+    [data-theme="dark"] .border-amber-200\/80,
+    [data-theme="dark"] .border-amber-300\/80,
+    [data-theme="dark"] .border-amber-400 {
+      border-color: rgba(251, 191, 36, 0.38) !important;
+    }
+    [data-theme="dark"] .border-rose-200,
+    [data-theme="dark"] .border-rose-200\/80,
+    [data-theme="dark"] .border-rose-200\/70,
+    [data-theme="dark"] .border-rose-400 {
+      border-color: rgba(251, 113, 133, 0.4) !important;
+    }
+    [data-theme="dark"] .border-sky-200,
+    [data-theme="dark"] .border-sky-300 {
+      border-color: rgba(56, 189, 248, 0.36) !important;
+    }
+    [data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-main) !important;
+    }
+
+    /* Chữ rõ nét & tương phản chuẩn trong chế độ tối */
+    [data-theme="dark"] .text-slate-800,
+    [data-theme="dark"] .text-slate-900 {
+      color: var(--text-main) !important;
+    }
+    [data-theme="dark"] .text-slate-700 {
+      color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .text-slate-500,
+    [data-theme="dark"] .text-slate-400 {
+      color: var(--text-muted) !important;
+    }
+    [data-theme="dark"] .text-\[\#0d9488\],
+    [data-theme="dark"] .text-teal-700,
+    [data-theme="dark"] .text-teal-800,
+    [data-theme="dark"] .text-teal-900 {
+      color: #2dd4bf !important;
+    }
+    [data-theme="dark"] .text-teal-800\/80,
+    [data-theme="dark"] .text-teal-800\/85 {
+      color: #99f6e4 !important;
+    }
+    [data-theme="dark"] .text-emerald-700,
+    [data-theme="dark"] .text-emerald-800,
+    [data-theme="dark"] .text-emerald-900,
+    [data-theme="dark"] .text-emerald-800\/80 {
+      color: #34d399 !important;
+    }
+    [data-theme="dark"] .text-indigo-700,
+    [data-theme="dark"] .text-indigo-800,
+    [data-theme="dark"] .text-indigo-900,
+    [data-theme="dark"] .text-indigo-800\/80 {
+      color: #a5b4fc !important;
+    }
+    [data-theme="dark"] .text-amber-600,
+    [data-theme="dark"] .text-amber-700,
+    [data-theme="dark"] .text-amber-800,
+    [data-theme="dark"] .text-amber-900,
+    [data-theme="dark"] .text-amber-800\/85,
+    [data-theme="dark"] .text-amber-800\/80 {
+      color: #fbbf24 !important;
+    }
+    [data-theme="dark"] .text-rose-600,
+    [data-theme="dark"] .text-rose-700,
+    [data-theme="dark"] .text-rose-800,
+    [data-theme="dark"] .text-rose-900,
+    [data-theme="dark"] .text-rose-800\/80,
+    [data-theme="dark"] .text-rose-800\/90 {
+      color: #fda4af !important;
+    }
+    [data-theme="dark"] .text-blue-700,
+    [data-theme="dark"] .text-sky-700,
+    [data-theme="dark"] .text-sky-800,
+    [data-theme="dark"] .text-sky-900,
+    [data-theme="dark"] .text-sky-800\/80 {
+      color: #60a5fa !important;
+    }
+    [data-theme="dark"] .text-violet-700,
+    [data-theme="dark"] .text-purple-800 {
+      color: #c4b5fd !important;
+    }
+    [data-theme="dark"] .text-red-600 {
+      color: #f87171 !important;
+    }
+
+    /* Ô nhập liệu, nút tab & hiệu ứng hover trong chế độ tối */
+    [data-theme="dark"] input:not([type="checkbox"]),
+    [data-theme="dark"] textarea {
+      background-color: var(--bg-input) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-main) !important;
+    }
+    [data-theme="dark"] input#datePicker {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+    [data-theme="dark"] input::placeholder,
+    [data-theme="dark"] textarea::placeholder {
+      color: #64748b !important;
+    }
+    [data-theme="dark"] input:focus,
+    [data-theme="dark"] textarea:focus {
+      border-color: #2dd4bf !important;
+    }
+    [data-theme="dark"] .nav-tab-desktop.bg-white,
+    [data-theme="dark"] .chart-range-btn.bg-white {
+      background-color: #1e293b !important;
+      color: #2dd4bf !important;
+    }
+    [data-theme="dark"] .hover\:bg-slate-100:hover,
+    [data-theme="dark"] .hover\:bg-slate-200:hover,
+    [data-theme="dark"] .hover\:bg-white:hover {
+      background-color: #334155 !important;
+    }
+    [data-theme="dark"] .hover\:bg-\[\#f0fdfa\]:hover,
+    [data-theme="dark"] .hover\:bg-\[\#f0fdfa\]\/60:hover,
+    [data-theme="dark"] .hover\:bg-teal-100:hover,
+    [data-theme="dark"] .hover\:bg-teal-100\/70:hover,
+    [data-theme="dark"] .hover\:bg-teal-100\/80:hover {
+      background-color: rgba(20, 184, 166, 0.25) !important;
+    }
+    [data-theme="dark"] .hover\:bg-rose-100:hover,
+    [data-theme="dark"] .hover\:bg-rose-50:hover {
+      background-color: rgba(244, 63, 94, 0.28) !important;
+    }
+    [data-theme="dark"] .hover\:text-slate-900:hover {
+      color: #f8fafc !important;
+    }
+    [data-theme="dark"] .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #475569;
+    }
+
+    /* Ẩn mũi tên mặc định của input number để giao diện gọn gàng trên mọi thiết bị */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* Hiệu ứng mượt cho Toast thông báo */
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+    .toast-animate {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+    /* Tối ưu vùng cuộn bảng lịch sử */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    /* Safe area cho điện thoại có thanh cử chỉ dưới đáy */
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH ĐĂNG NHẬP (AUTH SCREEN)                                      -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#f0fdfa] via-[#f8fafc] to-teal-50/70">
+    <!-- Nút bật/tắt nhanh Dark Mode trên màn hình đăng nhập -->
+    <button
+      type="button"
+      class="theme-toggle-btn absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/90 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold shadow-sm transition active:scale-95"
+      aria-label="Chuyển chế độ Sáng hoặc Tối"
+      title="Chuyển chế độ Sáng / Tối"
+    >
+      <svg class="theme-icon-moon w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="theme-icon-sun w-4 h-4 text-amber-400 hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <span class="theme-toggle-label">Chế độ tối</span>
+    </button>
+
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-teal-900/5 border border-teal-100/80 overflow-hidden">
+      <!-- Banner đầu trang đăng nhập -->
+      <div class="bg-gradient-to-br from-[#0d9488] to-teal-700 px-6 pt-8 pb-7 text-center text-white relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shadow-md mb-3.5">
+            <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+            </svg>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Hành trình tăng cân của bé</h1>
+          <p class="text-teal-50/90 text-xs sm:text-sm mt-1">Đăng nhập quản trị để xem dữ liệu, biểu đồ & lịch sử</p>
+        </div>
+      </div>
+
+      <!-- Form đăng nhập -->
+      <div class="p-6 sm:p-7 space-y-5">
+        <form id="loginForm" class="space-y-4" novalidate>
+          <!-- Ô nhập Tài khoản -->
+          <div class="space-y-1.5">
+            <label for="loginUsername" class="block text-xs font-semibold text-slate-600 uppercase tracking-wide">Tài khoản</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input
+                id="loginUsername"
+                type="text"
+                autocomplete="username"
+                placeholder="Nhập tài khoản (admin)"
+                class="w-full h-12 pl-11 pr-4 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-medium text-slate-800 focus:outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Ô nhập Mật khẩu có nút ẩn/hiện -->
+          <div class="space-y-1.5">
+            <label for="loginPassword" class="block text-xs font-semibold text-slate-600 uppercase tracking-wide">Mật khẩu</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu"
+                class="w-full h-12 pl-11 pr-12 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-medium text-slate-800 focus:outline-none transition"
+              />
+              <button
+                id="togglePasswordBtn"
+                type="button"
+                aria-label="Ẩn hoặc hiện mật khẩu"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition"
+              >
+                <svg id="eyeIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eyeIconClosed" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ghi nhớ đăng nhập -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input
+                id="rememberMeCheckbox"
+                type="checkbox"
+                checked
+                class="w-4 h-4 rounded border-slate-300 text-[#0d9488] focus:ring-[#0d9488] accent-[#0d9488]"
+              />
+              <span class="text-sm text-slate-600 font-medium">Ghi nhớ đăng nhập</span>
+            </label>
+          </div>
+
+          <!-- Thông báo lỗi đăng nhập -->
+          <div id="loginErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-medium text-rose-700 flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            <span id="loginErrorText">Sai tài khoản hoặc mật khẩu.</span>
+          </div>
+
+          <!-- Nút Đăng nhập -->
+          <button
+            type="submit"
+            class="w-full h-12 rounded-2xl bg-[#0d9488] hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-teal-600/20 transition flex items-center justify-center gap-2"
+          >
+            <span>Đăng nhập</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Đường phân cách -->
+        <div class="relative flex items-center justify-center">
+          <div class="border-t border-slate-200 w-full"></div>
+          <span class="bg-white px-3 text-xs text-slate-400 font-medium shrink-0">hoặc</span>
+          <div class="border-t border-slate-200 w-full"></div>
+        </div>
+
+        <!-- Nút Chế độ chỉ nhập liệu (Khách) -->
+        <div class="space-y-2 text-center">
+          <button
+            id="enterGuestModeBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-2xl bg-[#f0fdfa] hover:bg-teal-100/70 border border-teal-200/80 text-teal-800 font-semibold text-sm transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Chế độ chỉ nhập liệu (Khách)</span>
+          </button>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Dành cho người chăm sóc gửi nhật ký mới lên hệ thống mà không xem dữ liệu cũ hay biểu đồ.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VÙNG ỨNG DỤNG CHÍNH (HIỂN THỊ SAU KHI ĐĂNG NHẬP HOẶC CHẾ ĐỘ KHÁCH)   -->
+  <!-- ===================================================================== -->
+  <div id="appShell" class="hidden min-h-screen flex-col">
+
+    <!-- =================================================================== -->
+    <!-- HEADER CỐ ĐỊNH TRÊN CÙNG                                            -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Thương hiệu & tiêu đề -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0d9488] to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm sm:text-base font-bold text-slate-800 truncate">Tăng cân của bé</h1>
+              <!-- Huy hiệu vai trò (Admin / Khách) -->
+              <span id="roleBadge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800 shrink-0">Admin</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block truncate">Theo dõi dinh dưỡng, giấc ngủ & thân nhiệt</p>
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng Desktop (chỉ hiển thị cho Admin trên màn hình md+) -->
+        <nav id="desktopNav" class="hidden md:flex items-center bg-slate-100 p-1 rounded-2xl gap-1" role="tablist">
+          <button
+            type="button"
+            data-nav-tab="daily"
+            class="nav-tab-desktop flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white text-[#0d9488] shadow-xs"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Nhập liệu</span>
+          </button>
+          <button
+            type="button"
+            data-nav-tab="charts"
+            class="nav-tab-desktop flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Biểu đồ</span>
+          </button>
+          <button
+            type="button"
+            data-nav-tab="history"
+            class="nav-tab-desktop flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span>Lịch sử</span>
+            <span id="historyCountPill" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800">0</span>
+          </button>
+        </nav>
+
+        <!-- Nhóm trạng thái Supabase, Dark Mode & Đăng xuất / Đăng nhập -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Nút chuyển nhanh Dark Mode -->
+          <button
+            type="button"
+            class="theme-toggle-btn inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:px-2.5 sm:py-2 rounded-xl border text-xs font-semibold transition bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 active:scale-95"
+            aria-label="Chuyển chế độ Sáng hoặc Tối"
+            title="Chuyển chế độ Sáng / Tối"
+          >
+            <svg class="theme-icon-moon w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="theme-icon-sun w-4 h-4 text-amber-400 hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span class="theme-toggle-label hidden lg:inline" data-short-label="true">Tối</span>
+          </button>
+
+          <!-- Nút Cài đặt Supabase + trạng thái kết nối (Chỉ hiển thị khi Admin) -->
+          <button
+            id="openSupabaseModalBtn"
+            type="button"
+            title="Cài đặt kết nối Supabase"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border text-xs font-semibold transition bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+          >
+            <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <span id="headerStatusLabel" class="hidden sm:inline">Chưa cấu hình</span>
+            <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+
+          <!-- Nút Đăng xuất (Admin) hoặc Đăng nhập Admin (Khách) -->
+          <button
+            id="logoutBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span id="logoutBtnLabel" class="hidden xs:inline sm:inline">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- NỘI DUNG CHÍNH CÁC TAB                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-24 md:pb-10 space-y-5">
+
+      <!-- Banner thông báo khi đang ở Chế độ Khách -->
+      <div id="guestBanner" class="hidden rounded-2xl bg-[#f0fdfa] border border-teal-200 p-3.5 sm:p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-teal-100 text-[#0d9488] flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </div>
+        <div class="text-xs sm:text-sm text-teal-900 space-y-0.5">
+          <p class="font-bold">Đang ở Chế độ chỉ nhập liệu (Khách)</p>
+          <p class="text-teal-800/85">Bạn có thể nhập các thông tin mới của bé và nhấn <strong>Lưu dữ liệu</strong>. Nếu trong ngày đã có dữ liệu trước đó, hệ thống sẽ tự động gộp thông minh (thêm món ăn mới, không ghi đè làm mất dữ liệu cũ).</p>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: NHẬP LIỆU HÀNG NGÀY                                        -->
+      <!-- ================================================================= -->
+      <section id="tabDaily" class="space-y-5">
+
+        <!-- Thanh chọn ngày & nút thao tác nhanh -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Điều hướng ngày -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  id="prevDayBtn"
+                  type="button"
+                  title="Ngày trước"
+                  aria-label="Ngày trước"
+                  class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition shrink-0"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <div class="flex-1 sm:flex-none flex items-center gap-2 h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-[#0d9488] focus-within:ring-2 focus-within:ring-teal-100 transition">
+                  <svg class="w-4 h-4 text-[#0d9488] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                  <input
+                    id="datePicker"
+                    type="date"
+                    aria-label="Chọn ngày ghi nhật ký"
+                    class="w-full sm:w-auto bg-transparent border-0 text-sm font-bold text-slate-800 focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  id="nextDayBtn"
+                  type="button"
+                  title="Ngày sau"
+                  aria-label="Ngày sau"
+                  class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition shrink-0"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <button
+                  id="todayBtn"
+                  type="button"
+                  class="h-10 px-3 rounded-xl bg-[#f0fdfa] hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold active:scale-95 transition shrink-0"
+                >
+                  Hôm nay
+                </button>
+              </div>
+              <p id="formattedDateLabel" class="text-xs sm:text-sm font-semibold text-[#0d9488] pl-1"></p>
+            </div>
+
+            <!-- Nút sao chép báo cáo & lưu nhanh -->
+            <div class="flex items-center gap-2">
+              <button
+                id="copyDailyReportBtn"
+                type="button"
+                class="flex-1 sm:flex-none h-11 px-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Sao chép báo cáo</span>
+              </button>
+              <button
+                id="saveTopBtn"
+                type="button"
+                class="save-trigger-btn flex-1 sm:flex-none h-11 px-4 rounded-2xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-teal-600/20 flex items-center justify-center gap-1.5 active:scale-95 transition"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Lưu dữ liệu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 thẻ tổng hợp nhanh trong ngày -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+            <div class="rounded-2xl bg-[#f0fdfa] border border-teal-100 p-3 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white text-[#0d9488] flex items-center justify-center shadow-2xs shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h12"/><path d="M12 3v15"/><path d="m8 7 4-4 4 4"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-teal-800/80">Cân nặng</p>
+                <p id="quickWeightVal" class="text-base sm:text-lg font-extrabold text-[#0d9488] truncate">—</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-3 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white text-emerald-700 flex items-center justify-center shadow-2xs shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-emerald-800/80">Tổng ăn</p>
+                <p id="quickFoodVal" class="text-base sm:text-lg font-extrabold text-emerald-700 truncate">0 g</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white text-indigo-700 flex items-center justify-center shadow-2xs shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-indigo-800/80">Tổng ngủ</p>
+                <p id="quickSleepVal" class="text-base sm:text-lg font-extrabold text-indigo-700 truncate">0 giờ</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-rose-50 border border-rose-200/70 p-3 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white text-rose-600 flex items-center justify-center shadow-2xs shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-rose-800/80">Nhiệt trán cao nhất</p>
+                <p id="quickMaxTempVal" class="text-base sm:text-lg font-extrabold text-slate-400 truncate">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cân nặng & Ghi chú trong ngày -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4">
+          <div class="md:col-span-4 space-y-1.5">
+            <label for="weightInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Cân nặng của bé (kg)</label>
+            <div class="relative">
+              <input
+                id="weightInput"
+                type="number"
+                min="0"
+                max="50"
+                step="0.05"
+                inputmode="decimal"
+                placeholder="VD: 8.5"
+                class="w-full h-11 pl-3.5 pr-11 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-base font-bold text-slate-800 focus:outline-none transition"
+              />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 pointer-events-none">kg</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-8 space-y-1.5">
+            <label for="dailyNotesInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">Ghi chú nhanh trong ngày</label>
+            <input
+              id="dailyNotesInput"
+              type="text"
+              placeholder="VD: Bé ăn ngoan, ngủ sâu giấc, hơi sổ mũi nhẹ buổi chiều..."
+              class="w-full h-11 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm text-slate-800 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MỤC CHÍNH 1: DẤU HIỆU CƠ THỂ                                    -->
+        <!-- =============================================================== -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-[#f0fdfa] to-white flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-[#0d9488] text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">1</div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">Dấu hiệu cơ thể</h2>
+              <p class="text-xs text-slate-500">Theo dõi khuôn phân, nước tiểu, nhiệt độ trán & nhiệt độ chân</p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- 1.1 Khuôn phân (7 mức + Số lần) -->
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm sm:text-base">Khuôn phân</h3>
+                  <p class="text-[11px] text-slate-500">Thang 7 mức Bristol & số lần đi trong ngày</p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
+                  <button
+                    type="button"
+                    data-step-target="stoolCountInput"
+                    data-step-delta="-1"
+                    aria-label="Giảm số lần đi phân"
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center active:scale-95 transition"
+                  >−</button>
+                  <input
+                    id="stoolCountInput"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-label="Số lần đi phân"
+                    class="w-10 h-8 text-center font-bold text-sm text-slate-800 bg-transparent border-0 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-step-target="stoolCountInput"
+                    data-step-delta="1"
+                    aria-label="Tăng số lần đi phân"
+                    class="w-8 h-8 rounded-lg bg-[#f0fdfa] hover:bg-teal-100 text-[#0d9488] font-bold flex items-center justify-center active:scale-95 transition"
+                  >+</button>
+                  <span class="text-[11px] font-semibold text-slate-500 pr-1.5">lần</span>
+                </div>
+              </div>
+
+              <div id="stoolLevelGroup" class="grid grid-cols-7 gap-1.5" role="group" aria-label="Chọn mức độ khuôn phân từ 1 đến 7"></div>
+              <div id="stoolDescBox" class="text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center">
+                Chạm số từ 1 đến 7 để chọn mức độ khuôn phân
+              </div>
+            </div>
+
+            <!-- 1.2 Nước tiểu (6 mức + Số lần) -->
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm sm:text-base">Nước tiểu</h3>
+                  <p class="text-[11px] text-slate-500">6 mức màu nước tiểu & số lần đi trong ngày</p>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
+                  <button
+                    type="button"
+                    data-step-target="urineCountInput"
+                    data-step-delta="-1"
+                    aria-label="Giảm số lần đi tiểu"
+                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center active:scale-95 transition"
+                  >−</button>
+                  <input
+                    id="urineCountInput"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    value="0"
+                    aria-label="Số lần đi tiểu"
+                    class="w-10 h-8 text-center font-bold text-sm text-slate-800 bg-transparent border-0 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    data-step-target="urineCountInput"
+                    data-step-delta="1"
+                    aria-label="Tăng số lần đi tiểu"
+                    class="w-8 h-8 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold flex items-center justify-center active:scale-95 transition"
+                  >+</button>
+                  <span class="text-[11px] font-semibold text-slate-500 pr-1.5">lần</span>
+                </div>
+              </div>
+
+              <div id="urineLevelGroup" class="grid grid-cols-6 gap-1.5" role="group" aria-label="Chọn mức độ màu nước tiểu từ 1 đến 6"></div>
+              <div id="urineDescBox" class="text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center">
+                Chạm mức 1 đến 6 theo màu nước tiểu của bé
+              </div>
+            </div>
+
+            <!-- 1.3 Nhiệt độ trán (Sáng & Chiều) -->
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3">
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Nhiệt độ trán (°C)</h3>
+                <p class="text-[11px] text-slate-500">Tự động cảnh báo sốt nhẹ (≥ 37.5°C) và sốt cao (≥ 38.5°C)</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="tempForeheadMorning" class="text-xs font-semibold text-blue-700">Buổi sáng</label>
+                    <span id="badgeForeheadMorning" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md hidden"></span>
+                  </div>
+                  <div class="relative">
+                    <input
+                      id="tempForeheadMorning"
+                      type="number"
+                      min="30"
+                      max="43"
+                      step="0.1"
+                      inputmode="decimal"
+                      placeholder="36.5"
+                      class="w-full h-11 pl-3 pr-9 rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">°C</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="tempForeheadAfternoon" class="text-xs font-semibold text-rose-600">Buổi chiều</label>
+                    <span id="badgeForeheadAfternoon" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md hidden"></span>
+                  </div>
+                  <div class="relative">
+                    <input
+                      id="tempForeheadAfternoon"
+                      type="number"
+                      min="30"
+                      max="43"
+                      step="0.1"
+                      inputmode="decimal"
+                      placeholder="36.6"
+                      class="w-full h-11 pl-3 pr-9 rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">°C</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1.4 Nhiệt độ chân (Sáng & Chiều) -->
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3">
+              <div>
+                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Nhiệt độ chân (°C)</h3>
+                <p class="text-[11px] text-slate-500">Theo dõi tình trạng ấm/lạnh bàn chân buổi sáng & chiều</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="tempFootMorning" class="text-xs font-semibold text-emerald-700">Buổi sáng</label>
+                    <span id="badgeFootMorning" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md hidden"></span>
+                  </div>
+                  <div class="relative">
+                    <input
+                      id="tempFootMorning"
+                      type="number"
+                      min="28"
+                      max="42"
+                      step="0.1"
+                      inputmode="decimal"
+                      placeholder="36.0"
+                      class="w-full h-11 pl-3 pr-9 rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">°C</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <label for="tempFootAfternoon" class="text-xs font-semibold text-violet-700">Buổi chiều</label>
+                    <span id="badgeFootAfternoon" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md hidden"></span>
+                  </div>
+                  <div class="relative">
+                    <input
+                      id="tempFootAfternoon"
+                      type="number"
+                      min="28"
+                      max="42"
+                      step="0.1"
+                      inputmode="decimal"
+                      placeholder="36.2"
+                      class="w-full h-11 pl-3 pr-9 rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">°C</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MỤC CHÍNH 2: LƯỢNG ĂN THEO THỰC ĐƠN (6 BUỔI)                    -->
+        <!-- =============================================================== -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-white flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">2</div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-800">Lượng ăn theo thực đơn</h2>
+                <p class="text-xs text-slate-500">6 buổi chính — nhấn “Thêm món” để thêm nhiều món trong mỗi buổi</p>
+              </div>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold">
+              Tổng cả ngày: <span id="sectionFoodGrandTotal">0 g</span>
+            </div>
+          </div>
+
+          <div id="mealsContainer" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MỤC CHÍNH 3: SỐ GIỜ NGỦ                                         -->
+        <!-- =============================================================== -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="px-4 sm:px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-indigo-50/80 to-white flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">3</div>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-800">Số giờ ngủ</h2>
+                <p class="text-xs text-slate-500">Theo dõi thời lượng giấc ngủ ban ngày và ban đêm của bé</p>
+              </div>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-2xl bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-extrabold">
+              Tổng giấc ngủ: <span id="sectionSleepGrandTotal">0 giờ</span>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Ngủ ban ngày -->
+              <div class="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label for="sleepDayInput" class="font-bold text-slate-800 text-sm sm:text-base">Ngủ ban ngày</label>
+                  <span class="text-[11px] font-semibold text-amber-700">Đơn vị: giờ</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-sleep-step="sleepDayInput"
+                    data-sleep-delta="-0.5"
+                    class="h-11 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition shrink-0"
+                  >−0.5h</button>
+                  <div class="relative flex-1">
+                    <input
+                      id="sleepDayInput"
+                      type="number"
+                      min="0"
+                      max="24"
+                      step="0.25"
+                      inputmode="decimal"
+                      placeholder="VD: 2.5"
+                      class="w-full h-11 pl-3 pr-10 text-center rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-base font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">giờ</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-sleep-step="sleepDayInput"
+                    data-sleep-delta="0.5"
+                    class="h-11 px-3 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-900 font-bold text-xs active:scale-95 transition shrink-0"
+                  >+0.5h</button>
+                </div>
+              </div>
+
+              <!-- Ngủ ban đêm -->
+              <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label for="sleepNightInput" class="font-bold text-slate-800 text-sm sm:text-base">Ngủ ban đêm</label>
+                  <span class="text-[11px] font-semibold text-indigo-700">Đơn vị: giờ</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-sleep-step="sleepNightInput"
+                    data-sleep-delta="-0.5"
+                    class="h-11 px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition shrink-0"
+                  >−0.5h</button>
+                  <div class="relative flex-1">
+                    <input
+                      id="sleepNightInput"
+                      type="number"
+                      min="0"
+                      max="24"
+                      step="0.25"
+                      inputmode="decimal"
+                      placeholder="VD: 10"
+                      class="w-full h-11 pl-3 pr-10 text-center rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-base font-bold text-slate-800 focus:outline-none transition"
+                    />
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">giờ</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-sleep-step="sleepNightInput"
+                    data-sleep-delta="0.5"
+                    class="h-11 px-3 rounded-xl bg-indigo-100 hover:bg-indigo-200/80 text-indigo-900 font-bold text-xs active:scale-95 transition shrink-0"
+                  >+0.5h</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thanh trực quan tỷ lệ giấc ngủ ngày / đêm -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+                <span>Phân bổ giấc ngủ</span>
+                <span id="sleepRatioText">Ban ngày: 0h • Ban đêm: 0h</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden flex">
+                <div id="sleepBarDay" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                <div id="sleepBarNight" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh lưu dữ liệu cuối trang -->
+        <div class="bg-white rounded-3xl border border-teal-200/80 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-sm font-bold text-slate-800">Lưu nhật ký ngày <span id="footerSaveDateText" class="text-[#0d9488]"></span></p>
+            <p id="saveStorageHint" class="text-xs text-slate-500">Nhấn Lưu dữ liệu để đồng bộ lên Supabase hoặc lưu cục bộ trên trình duyệt.</p>
+          </div>
+          <button
+            id="saveBottomBtn"
+            type="button"
+            class="save-trigger-btn w-full sm:w-auto h-12 px-6 rounded-2xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-teal-600/20 flex items-center justify-center gap-2 active:scale-95 transition shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>Lưu dữ liệu</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: BIỂU ĐỒ (CHART.JS V4)                                      -->
+      <!-- ================================================================= -->
+      <section id="tabCharts" class="hidden space-y-5">
+        <!-- Bộ lọc khoảng thời gian -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800">Biểu đồ</h2>
+            <p id="chartRangeSubtitle" class="text-xs text-slate-500 mt-0.5">Thống kê trực quan 14 ngày gần nhất</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl" role="group" aria-label="Khoảng thời gian biểu đồ">
+            <button type="button" data-chart-days="7" class="chart-range-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900">7 ngày</button>
+            <button type="button" data-chart-days="14" class="chart-range-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white text-[#0d9488] shadow-xs">14 ngày</button>
+            <button type="button" data-chart-days="30" class="chart-range-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900">30 ngày</button>
+          </div>
+        </div>
+
+        <!-- 4 thẻ thống kê tóm tắt kỳ -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+            <p class="text-xs font-medium text-slate-500">Cân nặng mới nhất</p>
+            <p id="kpiWeightLatest" class="text-xl font-extrabold text-[#0d9488]">—</p>
+            <p id="kpiWeightDiff" class="text-[11px] font-semibold text-slate-400">Chưa đủ dữ liệu so sánh</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+            <p class="text-xs font-medium text-slate-500">Ăn trung bình / ngày</p>
+            <p id="kpiFoodAvg" class="text-xl font-extrabold text-emerald-700">—</p>
+            <p id="kpiFoodDays" class="text-[11px] font-medium text-slate-400">0 ngày có ghi nhận</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+            <p class="text-xs font-medium text-slate-500">Ngủ trung bình / ngày</p>
+            <p id="kpiSleepAvg" class="text-xl font-extrabold text-indigo-700">—</p>
+            <p id="kpiSleepDays" class="text-[11px] font-medium text-slate-400">0 ngày có ghi nhận</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+            <p class="text-xs font-medium text-slate-500">Nhiệt trán cao nhất</p>
+            <p id="kpiMaxTemp" class="text-xl font-extrabold text-rose-600">—</p>
+            <p id="kpiMaxTempNote" class="text-[11px] font-medium text-slate-400">Trong kỳ đang xem</p>
+          </div>
+        </div>
+
+        <!-- Lưới 4 biểu đồ (2 cột Desktop, 1 cột Mobile) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+
+          <!-- Biểu đồ 1: Cân nặng (kg) -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">1. Cân nặng của bé (kg)</h3>
+                <p class="text-[11px] text-slate-500">Diễn biến cân nặng qua các ngày</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#f0fdfa] text-[#0d9488] text-[11px] font-bold">Line</span>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="weightChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 2: Nhiệt độ trán (°C) - Sáng vs Chiều + Ngưỡng 37.5°C -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">2. Nhiệt độ trán (°C)</h3>
+                <p class="text-[11px] text-slate-500">So sánh Buổi sáng & Buổi chiều (đường đứt 37.5°C)</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-blue-700"><span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>Sáng</span>
+                <span class="inline-flex items-center gap-1 text-red-600"><span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span>Chiều</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="foreheadTempChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 3: Nhiệt độ chân (°C) - Sáng vs Chiều -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">3. Nhiệt độ chân (°C)</h3>
+                <p class="text-[11px] text-slate-500">So sánh Buổi sáng & Buổi chiều</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>Sáng</span>
+                <span class="inline-flex items-center gap-1 text-violet-700"><span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]"></span>Chiều</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="footTempChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 4: Lượng ăn (g) & Số giờ ngủ (giờ) -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">4. Lượng ăn (g) & Giấc ngủ (giờ)</h3>
+                <p class="text-[11px] text-slate-500">Kết hợp cột lượng ăn và đường tổng giờ ngủ</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded bg-emerald-400"></span>Ăn (g)</span>
+                <span class="inline-flex items-center gap-1 text-indigo-700"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>Ngủ (h)</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="foodSleepChartCanvas"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: LỊCH SỬ DỮ LIỆU                                            -->
+      <!-- ================================================================= -->
+      <section id="tabHistory" class="hidden space-y-4">
+        <!-- Thanh công cụ tìm kiếm, lọc tháng, tải lại & xuất CSV -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-800">Lịch sử nhật ký của bé</h2>
+              <p class="text-xs text-slate-500">Sắp xếp ngày mới nhất lên đầu — dễ dàng sửa, sao chép báo cáo Zalo hoặc xóa</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="reloadSupabaseBtn"
+                type="button"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#f0fdfa] hover:bg-teal-100/80 text-teal-800 border border-teal-200 text-xs sm:text-sm font-semibold transition active:scale-95"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>Tải lại từ Supabase</span>
+              </button>
+              <button
+                id="exportCsvBtn"
+                type="button"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition active:scale-95"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Xuất Excel (.CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ô tìm kiếm & lọc tháng -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-7 relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input
+                id="historySearchInput"
+                type="text"
+                placeholder="Tìm theo ngày (VD: 29/11), tên món ăn hoặc ghi chú..."
+                class="w-full h-11 pl-10 pr-4 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm text-slate-800 focus:outline-none transition"
+              />
+            </div>
+            <div class="sm:col-span-4 flex items-center gap-2">
+              <input
+                id="historyMonthFilter"
+                type="month"
+                aria-label="Lọc theo tháng"
+                class="w-full h-11 px-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-medium text-slate-700 focus:outline-none transition"
+              />
+            </div>
+            <div class="sm:col-span-1">
+              <button
+                id="clearHistoryFilterBtn"
+                type="button"
+                title="Xóa bộ lọc"
+                class="w-full h-11 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition"
+              >
+                Tất cả
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung bảng Desktop & Thẻ Mobile -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <!-- Bảng Desktop -->
+          <div id="historyTableWrapper" class="hidden md:block overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                  <th class="py-3.5 px-4">Ngày</th>
+                  <th class="py-3.5 px-3">Cân nặng</th>
+                  <th class="py-3.5 px-3">Phân</th>
+                  <th class="py-3.5 px-3">Nước tiểu</th>
+                  <th class="py-3.5 px-3">Nhiệt trán (S/C)</th>
+                  <th class="py-3.5 px-3">Nhiệt chân (S/C)</th>
+                  <th class="py-3.5 px-3">Tổng ăn</th>
+                  <th class="py-3.5 px-3">Tổng ngủ</th>
+                  <th class="py-3.5 px-4 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Danh sách thẻ Mobile -->
+          <div id="historyCardsWrapper" class="md:hidden divide-y divide-slate-100"></div>
+
+          <!-- Trạng thái rỗng -->
+          <div id="historyEmptyState" class="hidden py-14 px-4 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-[#f0fdfa] text-[#0d9488] flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-800 text-base">Chưa có dữ liệu phù hợp</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">Hãy nhập nhật ký hôm nay hoặc kiểm tra lại bộ lọc tháng/từ khóa.</p>
+            </div>
+            <button id="goToDailyBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#0d9488] hover:bg-teal-700 text-white font-semibold text-sm shadow-xs transition">
+              Nhập liệu ngay
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR CHO ĐIỆN THOẠI (CHỈ ADMIN)                    -->
+    <!-- =================================================================== -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-safe">
+      <div class="grid grid-cols-3 h-16 max-w-md mx-auto px-2">
+        <button type="button" data-nav-tab="daily" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-[#0d9488] font-bold transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="text-[11px]">Nhập liệu</span>
+        </button>
+        <button type="button" data-nav-tab="charts" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span class="text-[11px]">Biểu đồ</span>
+        </button>
+        <button type="button" data-nav-tab="history" class="nav-tab-mobile flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <span class="text-[11px]">Lịch sử</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CÀI ĐẶT SUPABASE (CHỈ DÀNH CHO ADMIN)                           -->
+  <!-- ===================================================================== -->
+  <div id="supabaseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="supabaseModalTitle">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Đầu Modal -->
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-[#f0fdfa]/60">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0d9488] text-white flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          </div>
+          <div>
+            <h3 id="supabaseModalTitle" class="font-bold text-slate-800 text-base">Cài đặt lưu trữ Supabase</h3>
+            <p class="text-[11px] text-slate-500">Đồng bộ dữ liệu trực tuyến giữa mọi thiết bị</p>
+          </div>
+        </div>
+        <button id="closeSupabaseModalBtn" type="button" aria-label="Đóng" class="w-9 h-9 rounded-xl hover:bg-slate-200/70 text-slate-500 flex items-center justify-center transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Thân Modal cuộn mượt -->
+      <div class="p-5 space-y-4 overflow-y-auto custom-scroll">
+        <!-- Trạng thái kết nối hiện tại -->
+        <div id="modalStatusBox" class="rounded-2xl p-3.5 border flex items-center justify-between gap-3 bg-amber-50 border-amber-200">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="modalStatusDot" class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+            <div class="min-w-0">
+              <p id="modalStatusTitle" class="text-xs sm:text-sm font-bold text-amber-900">Chưa cấu hình - Đang lưu tạm cục bộ</p>
+              <p id="modalStatusDesc" class="text-[11px] text-amber-800/80 truncate">Dán Project URL và Anon Key bên dưới để bật lưu online.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ô nhập Project URL & Anon Key -->
+        <div class="space-y-3">
+          <div class="space-y-1">
+            <label for="supabaseUrlInput" class="block text-xs font-bold text-slate-700">Supabase Project URL</label>
+            <input
+              id="supabaseUrlInput"
+              type="url"
+              placeholder="https://xxxxxxxxxxxx.supabase.co"
+              class="w-full h-11 px-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm text-slate-800 focus:outline-none transition"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label for="supabaseKeyInput" class="block text-xs font-bold text-slate-700">Supabase Anon Key (public)</label>
+            <textarea
+              id="supabaseKeyInput"
+              rows="2"
+              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+              class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-xs font-mono text-slate-800 focus:outline-none transition resize-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Các nút thao tác Supabase -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            id="saveAndTestSupabaseBtn"
+            type="button"
+            class="h-11 px-4 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Kiểm tra kết nối & Tải dữ liệu</span>
+          </button>
+
+          <button
+            id="syncLocalToSupabaseBtn"
+            type="button"
+            class="h-11 px-4 rounded-xl bg-[#f0fdfa] hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <span>Đồng bộ dữ liệu cục bộ lên Supabase</span>
+          </button>
+        </div>
+
+        <!-- Khối mã SQL tạo bảng baby_logs -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-900 text-slate-100 overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-800 border-b border-slate-700 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-teal-300">Mã SQL tạo bảng baby_logs (chạy trong Supabase SQL Editor)</span>
+            <button
+              id="copySqlBtn"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold transition shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Sao chép SQL</span>
+            </button>
+          </div>
+          <pre id="supabaseSqlCode" class="p-3.5 text-[11px] leading-relaxed font-mono overflow-x-auto custom-scroll text-slate-200 select-all"></pre>
+        </div>
+
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Mẹo: Để mọi điện thoại/máy tính tự động kết nối ngay khi mở link GitHub Pages, bạn có thể dán trực tiếp URL và Anon Key vào 2 hằng số <code class="px-1 py-0.5 bg-slate-100 rounded text-teal-700 font-semibold">DEFAULT_SUPABASE_URL</code> và <code class="px-1 py-0.5 bg-slate-100 rounded text-teal-700 font-semibold">DEFAULT_SUPABASE_ANON_KEY</code> ở đầu thẻ script trong file <code class="px-1 py-0.5 bg-slate-100 rounded">index.html</code>.
+        </p>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="doneSupabaseModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL XÁC NHẬN XÓA BẢN GHI (THAY THẾ HOÀN TOÀN confirm())             -->
+  <!-- ===================================================================== -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+      <div class="p-5 space-y-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        </div>
+        <h3 id="confirmDeleteTitle" class="font-bold text-slate-800 text-base">Xóa nhật ký ngày này?</h3>
+        <p id="confirmDeleteMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">Hủy bỏ</button>
+        <button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-xs transition">Xóa dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- THÔNG BÁO NỔI (TOAST NOTIFICATION)                                    -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden max-w-[92vw]">
+    <div id="toastBox" class="toast-animate flex items-center gap-2 px-4 py-2.5 rounded-full shadow-lg text-white text-xs sm:text-sm font-semibold bg-slate-800 text-center">
+      <span id="toastMessage">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT TOÀN BỘ ỨNG DỤNG                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+       * CẤU HÌNH SUPABASE MẶC ĐỊNH (DÁN VÀO ĐÂY TRƯỚC KHI ĐẨY GITHUB PAGES)
+       * ===================================================================
+       * Hướng dẫn:
+       * 1. Truy cập https://supabase.com -> Mở Project -> Project Settings -> API.
+       * 2. Dán "Project URL" vào DEFAULT_SUPABASE_URL bên dưới.
+       * 3. Dán "anon public key" vào DEFAULT_SUPABASE_ANON_KEY bên dưới.
+       * 4. Nếu để trống, Admin vẫn có thể nhập trực tiếp trong mục Cài đặt Supabase trên web.
+       */
+      const DEFAULT_SUPABASE_URL = 'https://ojhzheokqwibsnbmlnry.supabase.co';
+      const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_OuX15lVstdXe9DrMzVdxgw_GXDgKrqQ';
+
+      /* ===================================================================
+       * 1. HẰNG SỐ HỆ THỐNG & DANH MỤC
+       * =================================================================== */
+      const ADMIN_USER = 'admin';
+      const ADMIN_PASS = 'admin@123';
+
+      const AUTH_STORAGE_KEY = 'baby_tracker_admin_auth_v2';
+      const LOCAL_RECORDS_KEY = 'baby_tracker_local_records_v2';
+      const SUPABASE_CONFIG_KEY = 'baby_tracker_supabase_cfg_v2';
+      const THEME_STORAGE_KEY = 'baby_tracker_theme_v2';
+
+      // Câu lệnh SQL tạo bảng baby_logs + cấp đầy đủ quyền GRANT & RLS cho Supabase
+      const SQL_SETUP_SCRIPT = `-- Tạo bảng lưu nhật ký hàng ngày của bé
+CREATE TABLE IF NOT EXISTS public.baby_logs (
+  log_date date PRIMARY KEY,
+  weight numeric(5,2),
+  data jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamptz DEFAULT now()
+);
+
+-- Cấp quyền truy cập schema và bảng cho vai trò công khai (anon, authenticated)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.baby_logs TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+
+-- Bật bảo mật mức dòng (Row Level Security)
+ALTER TABLE public.baby_logs ENABLE ROW LEVEL SECURITY;
+
+-- Cho phép ứng dụng web đọc và ghi dữ liệu qua Anon Key
+DROP POLICY IF EXISTS "Allow public full access" ON public.baby_logs;
+CREATE POLICY "Allow public full access"
+  ON public.baby_logs
+  FOR ALL
+  TO anon, authenticated
+  USING (true)
+  WITH CHECK (true);
+
+-- Làm mới bộ nhớ đệm API của Supabase
+NOTIFY pgrst, 'reload schema';`;
+
+      // 7 mức khuôn phân Bristol
+      const STOOL_LEVELS = [
+        { level: 1, label: 'Cứng rời như hạt', note: 'Táo bón nặng', bg: '#fee2e2', border: '#fca5a5', text: '#991b1b' },
+        { level: 2, label: 'Cứng vón cục', note: 'Táo bón nhẹ', bg: '#ffedd5', border: '#fdba74', text: '#9a3412' },
+        { level: 3, label: 'Khuôn có vết nứt', note: 'Hơi khô', bg: '#fef9c3', border: '#fde047', text: '#854d0e' },
+        { level: 4, label: 'Mềm, trơn láng', note: 'Chuẩn tốt', bg: '#dcfce7', border: '#86efac', text: '#166534' },
+        { level: 5, label: 'Mềm, mảng nhỏ', note: 'Hơi mềm', bg: '#e0f2fe', border: '#7dd3fc', text: '#075985' },
+        { level: 6, label: 'Sệt, nhão', note: 'Lỏng nhẹ', bg: '#ffedd5', border: '#fdba74', text: '#9a3412' },
+        { level: 7, label: 'Lỏng hoàn toàn', note: 'Tiêu chảy', bg: '#fee2e2', border: '#fca5a5', text: '#991b1b' },
+      ];
+
+      // 6 mức màu nước tiểu
+      const URINE_LEVELS = [
+        { level: 1, label: 'Trong suốt', color: '#f8fafc', border: '#cbd5e1', note: 'Đủ nhiều nước' },
+        { level: 2, label: 'Vàng rất nhạt', color: '#fefce8', border: '#fde047', note: 'Rất tốt' },
+        { level: 3, label: 'Vàng nhạt', color: '#fef08a', border: '#eab308', note: 'Bình thường' },
+        { level: 4, label: 'Vàng đậm', color: '#facc15', border: '#ca8a04', note: 'Cần thêm nước' },
+        { level: 5, label: 'Vàng sẫm', color: '#f59e0b', border: '#b45309', note: 'Thiếu nước' },
+        { level: 6, label: 'Vàng cam / sẫm đặc', color: '#ea580c', border: '#9a3412', note: 'Cần theo dõi kỹ' },
+      ];
+
+      // 6 buổi ăn chính
+      const MEAL_SLOTS = [
+        { key: 'sang', label: 'Sáng', dot: 'bg-amber-400', badge: 'bg-amber-100 text-amber-800' },
+        { key: 'xe1',  label: 'Xế 1', dot: 'bg-sky-400', badge: 'bg-sky-100 text-sky-800' },
+        { key: 'trua', label: 'Trưa', dot: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800' },
+        { key: 'xe2',  label: 'Xế 2', dot: 'bg-teal-500', badge: 'bg-teal-100 text-teal-800' },
+        { key: 'dam',  label: 'Dặm',  dot: 'bg-purple-500', badge: 'bg-purple-100 text-purple-800' },
+        { key: 'toi',  label: 'Tối',  dot: 'bg-indigo-500', badge: 'bg-indigo-100 text-indigo-800' },
+      ];
+
+      /* ===================================================================
+       * 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+       * =================================================================== */
+      let userRole = null;            // 'admin' | 'guest' | null
+      let currentTab = 'daily';       // 'daily' | 'charts' | 'history'
+      let chartRangeDays = 14;        // 7 | 14 | 30
+
+      let supabaseClient = null;
+      let supabaseStatus = 'unconfigured'; // 'connected' | 'syncing' | 'unconfigured' | 'error'
+
+      let allRecords = {};            // { "YYYY-MM-DD": normalizedEntry } (Chỉ nạp cho Admin)
+      let currentDate = getTodayStr();
+      let currentEntry = createEmptyEntry();
+      let isSaving = false;
+      let pendingDeleteDate = null;
+
+      // Lưu 4 thể hiện Chart.js để hủy và vẽ lại mượt mà
+      const chartInstances = {
+        weight: null,
+        forehead: null,
+        foot: null,
+        foodSleep: null,
+      };
+
+      let toastTimer = null;
+
+      /* ===================================================================
+       * 3. HÀM TIỆN ÍCH NGÀY THÁNG, SỐ HỌC & BẢO MẬT CHUỖI
+       * =================================================================== */
+      function getTodayStr() {
+        return formatDateToISO(new Date());
+      }
+
+      function formatDateToISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function shiftDateStr(dateStr, deltaDays) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return formatDateToISO(new Date(y, m - 1, d + deltaDays));
+      }
+
+      function formatVietnameseDate(dateStr) {
+        if (!dateStr) return '';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        const shortStr = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+        return `${days[dt.getDay()]}, ${shortStr}${dateStr === getTodayStr() ? ' (Hôm nay)' : ''}`;
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return '';
+        const [y, m, d] = dateStr.split('-');
+        return `${d}/${m}/${y}`;
+      }
+
+      function formatChartDate(dateStr) {
+        if (!dateStr) return '';
+        const [, m, d] = dateStr.split('-');
+        return `${d}/${m}`;
+      }
+
+      function toNum(val) {
+        if (val === '' || val === null || val === undefined) return 0;
+        const n = parseFloat(String(val).replace(',', '.'));
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function toNullableNum(val) {
+        if (val === '' || val === null || val === undefined) return null;
+        const n = parseFloat(String(val).replace(',', '.'));
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function formatCleanNumber(num) {
+        if (!Number.isFinite(num)) return '0';
+        return String(Math.round(num * 100) / 100);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ===================================================================
+       * 4. CẤU TRÚC DỮ LIỆU & TÍNH TOÁN
+       * =================================================================== */
+      function createEmptyEntry() {
+        const meals = {};
+        MEAL_SLOTS.forEach((slot) => {
+          meals[slot.key] = [{ name: '', grams: '' }];
+        });
+        return {
+          weight: '',
+          stool: { level: null, count: 0 },
+          urine: { level: null, count: 0 },
+          tempForehead: { morning: '', afternoon: '' },
+          tempFoot: { morning: '', afternoon: '' },
+          meals,
+          sleep: { day: '', night: '' },
+          notes: '',
+          updatedAt: null,
+        };
+      }
+
+      function normalizeEntry(raw, fallbackWeight = null) {
+        const base = createEmptyEntry();
+        const obj = raw && typeof raw === 'object' ? raw : {};
+
+        const w = obj.weight !== undefined && obj.weight !== null && obj.weight !== ''
+          ? obj.weight
+          : fallbackWeight;
+        base.weight = w !== undefined && w !== null && w !== '' ? String(w) : '';
+
+        if (obj.stool && typeof obj.stool === 'object') {
+          base.stool.level = obj.stool.level >= 1 && obj.stool.level <= 7 ? Number(obj.stool.level) : null;
+          base.stool.count = Math.max(0, parseInt(obj.stool.count, 10) || 0);
+        }
+        if (obj.urine && typeof obj.urine === 'object') {
+          base.urine.level = obj.urine.level >= 1 && obj.urine.level <= 6 ? Number(obj.urine.level) : null;
+          base.urine.count = Math.max(0, parseInt(obj.urine.count, 10) || 0);
+        }
+        if (obj.tempForehead && typeof obj.tempForehead === 'object') {
+          base.tempForehead.morning = obj.tempForehead.morning !== undefined && obj.tempForehead.morning !== null ? String(obj.tempForehead.morning) : '';
+          base.tempForehead.afternoon = obj.tempForehead.afternoon !== undefined && obj.tempForehead.afternoon !== null ? String(obj.tempForehead.afternoon) : '';
+        }
+        if (obj.tempFoot && typeof obj.tempFoot === 'object') {
+          base.tempFoot.morning = obj.tempFoot.morning !== undefined && obj.tempFoot.morning !== null ? String(obj.tempFoot.morning) : '';
+          base.tempFoot.afternoon = obj.tempFoot.afternoon !== undefined && obj.tempFoot.afternoon !== null ? String(obj.tempFoot.afternoon) : '';
+        }
+        if (obj.meals && typeof obj.meals === 'object') {
+          MEAL_SLOTS.forEach((slot) => {
+            const list = Array.isArray(obj.meals[slot.key]) ? obj.meals[slot.key] : [];
+            const cleaned = list.map((item) => ({
+              name: item && item.name !== undefined && item.name !== null ? String(item.name) : '',
+              grams: item && item.grams !== undefined && item.grams !== null ? String(item.grams) : '',
+            }));
+            base.meals[slot.key] = cleaned.length > 0 ? cleaned : [{ name: '', grams: '' }];
+          });
+        }
+        if (obj.sleep && typeof obj.sleep === 'object') {
+          base.sleep.day = obj.sleep.day !== undefined && obj.sleep.day !== null ? String(obj.sleep.day) : '';
+          base.sleep.night = obj.sleep.night !== undefined && obj.sleep.night !== null ? String(obj.sleep.night) : '';
+        }
+        base.notes = obj.notes !== undefined && obj.notes !== null ? String(obj.notes) : '';
+        base.updatedAt = obj.updatedAt || null;
+        return base;
+      }
+
+      /** Chuyển từ bản ghi ứng dụng sang row lưu bảng baby_logs */
+      function toSupabaseRow(dateStr, entry) {
+        const cleanMeals = {};
+        MEAL_SLOTS.forEach((slot) => {
+          const rows = (entry.meals[slot.key] || []).filter((r) => r.name.trim() !== '' || r.grams !== '');
+          cleanMeals[slot.key] = rows.length > 0 ? rows : [{ name: '', grams: '' }];
+        });
+
+        const payloadData = {
+          stool: { level: entry.stool.level, count: entry.stool.count },
+          urine: { level: entry.urine.level, count: entry.urine.count },
+          tempForehead: { morning: entry.tempForehead.morning, afternoon: entry.tempForehead.afternoon },
+          tempFoot: { morning: entry.tempFoot.morning, afternoon: entry.tempFoot.afternoon },
+          meals: cleanMeals,
+          sleep: { day: entry.sleep.day, night: entry.sleep.night },
+          notes: entry.notes || '',
+        };
+
+        return {
+          log_date: dateStr,
+          weight: toNullableNum(entry.weight),
+          data: payloadData,
+          updated_at: new Date().toISOString(),
+        };
+      }
+
+      /** Chuyển từ row Supabase sang bản ghi ứng dụng */
+      function fromSupabaseRow(row) {
+        const entry = normalizeEntry(row.data, row.weight);
+        entry.updatedAt = row.updated_at || null;
+        return entry;
+      }
+
+      /** Gộp thông minh khi ở Chế độ Khách (không ghi đè mất dữ liệu cũ) */
+      function smartMergeEntries(existing, incoming) {
+        const base = normalizeEntry(existing);
+        const inc = normalizeEntry(incoming);
+
+        if (inc.weight !== '') base.weight = inc.weight;
+        if (inc.stool.level !== null) base.stool.level = inc.stool.level;
+        if (inc.stool.count > 0) base.stool.count = (base.stool.count || 0) + inc.stool.count;
+
+        if (inc.urine.level !== null) base.urine.level = inc.urine.level;
+        if (inc.urine.count > 0) base.urine.count = (base.urine.count || 0) + inc.urine.count;
+
+        if (inc.tempForehead.morning !== '') base.tempForehead.morning = inc.tempForehead.morning;
+        if (inc.tempForehead.afternoon !== '') base.tempForehead.afternoon = inc.tempForehead.afternoon;
+        if (inc.tempFoot.morning !== '') base.tempFoot.morning = inc.tempFoot.morning;
+        if (inc.tempFoot.afternoon !== '') base.tempFoot.afternoon = inc.tempFoot.afternoon;
+
+        // Gộp món ăn từng buổi: giữ món cũ và nối thêm món mới khách vừa nhập
+        MEAL_SLOTS.forEach((slot) => {
+          const oldItems = (base.meals[slot.key] || []).filter((r) => r.name.trim() !== '' || r.grams !== '');
+          const newItems = (inc.meals[slot.key] || []).filter((r) => r.name.trim() !== '' || r.grams !== '');
+          const combined = [...oldItems, ...newItems];
+          base.meals[slot.key] = combined.length > 0 ? combined : [{ name: '', grams: '' }];
+        });
+
+        if (inc.sleep.day !== '') base.sleep.day = inc.sleep.day;
+        if (inc.sleep.night !== '') base.sleep.night = inc.sleep.night;
+
+        if (inc.notes.trim() !== '') {
+          base.notes = base.notes.trim()
+            ? `${base.notes.trim()} | ${inc.notes.trim()}`
+            : inc.notes.trim();
+        }
+        base.updatedAt = new Date().toISOString();
+        return base;
+      }
+
+      function hasMeaningfulData(entry) {
+        if (!entry) return false;
+        if (entry.weight !== '') return true;
+        if (entry.stool.level !== null || entry.stool.count > 0) return true;
+        if (entry.urine.level !== null || entry.urine.count > 0) return true;
+        if (entry.tempForehead.morning !== '' || entry.tempForehead.afternoon !== '') return true;
+        if (entry.tempFoot.morning !== '' || entry.tempFoot.afternoon !== '') return true;
+        if (entry.sleep.day !== '' || entry.sleep.night !== '') return true;
+        if (entry.notes.trim() !== '') return true;
+        for (const slot of MEAL_SLOTS) {
+          if ((entry.meals[slot.key] || []).some((r) => r.name.trim() !== '' || r.grams !== '')) return true;
+        }
+        return false;
+      }
+
+      function calcMealTotal(entry, mealKey) {
+        return ((entry && entry.meals && entry.meals[mealKey]) || [])
+          .reduce((sum, r) => sum + Math.max(0, toNum(r.grams)), 0);
+      }
+
+      function calcFoodStats(entry) {
+        let totalGrams = 0;
+        let itemCount = 0;
+        MEAL_SLOTS.forEach((slot) => {
+          ((entry && entry.meals && entry.meals[slot.key]) || []).forEach((r) => {
+            const g = Math.max(0, toNum(r.grams));
+            totalGrams += g;
+            if (r.name.trim() !== '' || g > 0) itemCount += 1;
+          });
+        });
+        return { totalGrams, itemCount };
+      }
+
+      function calcSleepStats(entry) {
+        const day = Math.max(0, toNum(entry?.sleep?.day));
+        const night = Math.max(0, toNum(entry?.sleep?.night));
+        return { day, night, total: day + night };
+      }
+
+      function calcMaxForeheadTemp(entry) {
+        const m = toNullableNum(entry?.tempForehead?.morning);
+        const a = toNullableNum(entry?.tempForehead?.afternoon);
+        if (m === null && a === null) return null;
+        if (m === null) return a;
+        if (a === null) return m;
+        return Math.max(m, a);
+      }
+
+      /* ===================================================================
+       * 5. QUẢN LÝ SUPABASE & FALLBACK LOCALSTORAGE
+       * =================================================================== */
+      function getSupabaseConfig() {
+        let saved = { url: '', key: '' };
+        try {
+          const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {
+          console.warn('Lỗi đọc cấu hình Supabase:', err);
+        }
+        const url = (saved.url || DEFAULT_SUPABASE_URL || '').trim();
+        const key = (saved.key || DEFAULT_SUPABASE_ANON_KEY || '').trim();
+        return { url, key };
+      }
+
+      function saveSupabaseConfig(url, key) {
+        try {
+          localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify({
+            url: url.trim(),
+            key: key.trim(),
+          }));
+        } catch (err) {
+          console.error('Lỗi lưu cấu hình Supabase:', err);
+        }
+      }
+
+      function initSupabaseClient() {
+        const { url, key } = getSupabaseConfig();
+        if (!url || !key || !window.supabase || typeof window.supabase.createClient !== 'function') {
+          supabaseClient = null;
+          setConnectionStatus('unconfigured');
+          return false;
+        }
+        try {
+          supabaseClient = window.supabase.createClient(url, key);
+          return true;
+        } catch (err) {
+          console.error('Không thể khởi tạo Supabase Client:', err);
+          supabaseClient = null;
+          setConnectionStatus('error', 'URL hoặc Anon Key không hợp lệ');
+          return false;
+        }
+      }
+
+      function setConnectionStatus(status, detailMsg = '') {
+        supabaseStatus = status;
+        const headerDot = document.getElementById('headerStatusDot');
+        const headerLabel = document.getElementById('headerStatusLabel');
+        const modalBox = document.getElementById('modalStatusBox');
+        const modalDot = document.getElementById('modalStatusDot');
+        const modalTitle = document.getElementById('modalStatusTitle');
+        const modalDesc = document.getElementById('modalStatusDesc');
+        const saveHint = document.getElementById('saveStorageHint');
+
+        if (!headerDot || !modalBox) return;
+
+        headerDot.className = 'w-2 h-2 rounded-full shrink-0';
+        modalDot.className = 'w-3 h-3 rounded-full shrink-0';
+        modalBox.className = 'rounded-2xl p-3.5 border flex items-center justify-between gap-3';
+
+        if (status === 'connected') {
+          headerDot.classList.add('bg-emerald-500');
+          headerLabel.textContent = 'Supabase Online';
+          modalBox.classList.add('bg-emerald-50', 'border-emerald-200');
+          modalDot.classList.add('bg-emerald-500');
+          modalTitle.className = 'text-xs sm:text-sm font-bold text-emerald-900';
+          modalDesc.className = 'text-[11px] text-emerald-800/80';
+          modalTitle.textContent = 'Đã kết nối Supabase thành công';
+          modalDesc.textContent = detailMsg || 'Mọi thao tác lưu, sửa, xóa đều đồng bộ trực tuyến.';
+          if (saveHint) saveHint.textContent = 'Nhấn Lưu dữ liệu để đồng bộ trực tiếp lên Supabase.';
+        } else if (status === 'syncing') {
+          headerDot.classList.add('bg-sky-500', 'animate-pulse');
+          headerLabel.textContent = 'Đang đồng bộ...';
+          modalBox.classList.add('bg-sky-50', 'border-sky-200');
+          modalDot.classList.add('bg-sky-500', 'animate-pulse');
+          modalTitle.className = 'text-xs sm:text-sm font-bold text-sky-900';
+          modalDesc.className = 'text-[11px] text-sky-800/80';
+          modalTitle.textContent = 'Đang đồng bộ với Supabase...';
+          modalDesc.textContent = detailMsg || 'Vui lòng chờ trong giây lát.';
+        } else if (status === 'error') {
+          headerDot.classList.add('bg-rose-500');
+          headerLabel.textContent = 'Lỗi kết nối';
+          modalBox.classList.add('bg-rose-50', 'border-rose-200');
+          modalDot.classList.add('bg-rose-500');
+          modalTitle.className = 'text-xs sm:text-sm font-bold text-rose-900';
+          modalDesc.className = 'text-[11px] text-rose-800/90';
+          modalTitle.textContent = 'Không thể kết nối bảng baby_logs';
+          modalDesc.textContent = detailMsg || 'Kiểm tra lại URL, Anon Key hoặc chạy mã SQL tạo bảng bên dưới.';
+          if (saveHint) saveHint.textContent = 'Kết nối Supabase lỗi — dữ liệu sẽ tạm lưu cục bộ trên trình duyệt.';
+        } else {
+          headerDot.classList.add('bg-amber-400');
+          headerLabel.textContent = 'Lưu cục bộ';
+          modalBox.classList.add('bg-amber-50', 'border-amber-200');
+          modalDot.classList.add('bg-amber-500');
+          modalTitle.className = 'text-xs sm:text-sm font-bold text-amber-900';
+          modalDesc.className = 'text-[11px] text-amber-800/85';
+          modalTitle.textContent = 'Chưa cấu hình - Đang lưu tạm cục bộ';
+          modalDesc.textContent = 'Điền Project URL và Anon Key để bật đồng bộ trực tuyến Supabase.';
+          if (saveHint) saveHint.textContent = 'Chưa cấu hình Supabase — dữ liệu đang được lưu tạm trên trình duyệt này.';
+        }
+      }
+
+      function readLocalRecords() {
+        try {
+          const raw = localStorage.getItem(LOCAL_RECORDS_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          const clean = {};
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach((k) => {
+              if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+                clean[k] = normalizeEntry(parsed[k]);
+              }
+            });
+          }
+          return clean;
+        } catch (err) {
+          console.error('Lỗi đọc localStorage:', err);
+          return {};
+        }
+      }
+
+      function writeLocalRecords(recordsObj) {
+        try {
+          localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(recordsObj));
+        } catch (err) {
+          console.error('Lỗi ghi localStorage:', err);
+        }
+      }
+
+      /** Tải toàn bộ bảng baby_logs từ Supabase (dành cho Admin) */
+      async function fetchAllFromSupabase(showNotify = false) {
+        if (!supabaseClient) {
+          allRecords = readLocalRecords();
+          setConnectionStatus('unconfigured');
+          updateHistoryCountPill();
+          return false;
+        }
+
+        setConnectionStatus('syncing', 'Đang tải dữ liệu từ Supabase...');
+        try {
+          const { data, error } = await supabaseClient
+            .from('baby_logs')
+            .select('log_date, weight, data, updated_at')
+            .order('log_date', { ascending: false });
+
+          if (error) throw error;
+
+          const remoteMap = {};
+          (data || []).forEach((row) => {
+            if (row && row.log_date) {
+              remoteMap[row.log_date] = fromSupabaseRow(row);
+            }
+          });
+
+          allRecords = remoteMap;
+          writeLocalRecords(allRecords); // Cập nhật bản sao cục bộ
+          setConnectionStatus('connected', `Đã tải ${Object.keys(allRecords).length} ngày nhật ký từ Supabase.`);
+          updateHistoryCountPill();
+
+          if (showNotify) {
+            showToast(`Đã kết nối & tải ${Object.keys(allRecords).length} ngày dữ liệu từ Supabase!`, 'success');
+          }
+          return true;
+        } catch (err) {
+          console.error('Lỗi tải Supabase:', err);
+          allRecords = readLocalRecords();
+          const msg = err && err.message ? err.message : 'Kiểm tra kết nối mạng hoặc bảng baby_logs';
+          setConnectionStatus('error', msg);
+          updateHistoryCountPill();
+          if (showNotify) {
+            showToast('Lỗi kết nối Supabase: ' + msg, 'error');
+          }
+          return false;
+        }
+      }
+
+      /** Đồng bộ toàn bộ dữ liệu cục bộ lên Supabase */
+      async function syncLocalDataToSupabase() {
+        if (!supabaseClient) {
+          showToast('Vui lòng nhập và kiểm tra cấu hình Supabase trước!', 'error');
+          return;
+        }
+        const localMap = readLocalRecords();
+        const dates = Object.keys(localMap).filter((d) => hasMeaningfulData(localMap[d]));
+        if (dates.length === 0) {
+          showToast('Không có dữ liệu cục bộ nào để đồng bộ lên Supabase.', 'info');
+          return;
+        }
+
+        setConnectionStatus('syncing', `Đang tải lên ${dates.length} bản ghi cục bộ...`);
+        try {
+          const rows = dates.map((d) => toSupabaseRow(d, localMap[d]));
+          const { error } = await supabaseClient
+            .from('baby_logs')
+            .upsert(rows, { onConflict: 'log_date' });
+
+          if (error) throw error;
+
+          await fetchAllFromSupabase(false);
+          if (userRole === 'admin') {
+            loadDateIntoForm(currentDate);
+            if (currentTab === 'charts') renderChartsTab();
+            if (currentTab === 'history') renderHistoryTab();
+          }
+          showToast(`Đã đồng bộ ${rows.length} ngày dữ liệu cục bộ lên Supabase!`, 'success');
+        } catch (err) {
+          console.error('Lỗi đồng bộ lên Supabase:', err);
+          setConnectionStatus('error', err.message || 'Đồng bộ thất bại');
+          showToast('Đồng bộ thất bại: ' + (err.message || 'Vui lòng kiểm tra bảng baby_logs'), 'error');
+        }
+      }
+
+      /** Lưu bản ghi ngày hiện tại (Hỗ trợ cả Admin & Guest gộp thông minh) */
+      async function saveCurrentDayData() {
+        if (isSaving) return;
+
+        if (!hasMeaningfulData(currentEntry)) {
+          showToast('Bạn chưa nhập thông tin nào cho ngày này.', 'info');
+          return;
+        }
+
+        isSaving = true;
+        setSaveButtonsLoading(true);
+
+        try {
+          let entryToPersist = normalizeEntry(currentEntry);
+          entryToPersist.updatedAt = new Date().toISOString();
+
+          // Chế độ Khách: Luôn lấy dữ liệu hiện có của ngày đó để gộp thông minh, không làm mất dữ liệu cũ
+          if (userRole === 'guest') {
+            if (supabaseClient) {
+              const { data: existingRow, error: fetchErr } = await supabaseClient
+                .from('baby_logs')
+                .select('log_date, weight, data, updated_at')
+                .eq('log_date', currentDate)
+                .maybeSingle();
+
+              if (fetchErr) throw fetchErr;
+              if (existingRow) {
+                entryToPersist = smartMergeEntries(fromSupabaseRow(existingRow), currentEntry);
+              }
+            } else {
+              const localMap = readLocalRecords();
+              if (localMap[currentDate]) {
+                entryToPersist = smartMergeEntries(localMap[currentDate], currentEntry);
+              }
+            }
+          }
+
+          // Ghi lên Supabase nếu đã cấu hình
+          if (supabaseClient) {
+            setConnectionStatus('syncing', 'Đang lưu dữ liệu lên Supabase...');
+            const row = toSupabaseRow(currentDate, entryToPersist);
+            const { error: upsertErr } = await supabaseClient
+              .from('baby_logs')
+              .upsert(row, { onConflict: 'log_date' });
+
+            if (upsertErr) throw upsertErr;
+            setConnectionStatus('connected', `Đã lưu ngày ${formatShortDate(currentDate)} lên Supabase.`);
+          }
+
+          // Cập nhật bản cục bộ
+          if (userRole === 'admin') {
+            allRecords[currentDate] = entryToPersist;
+            writeLocalRecords(allRecords);
+            updateHistoryCountPill();
+            showToast(
+              supabaseClient
+                ? `Đã lưu ngày ${formatShortDate(currentDate)} lên Supabase thành công!`
+                : `Đã lưu tạm ngày ${formatShortDate(currentDate)} trên trình duyệt!`,
+              'success'
+            );
+          } else {
+            // Chế độ Khách: lưu fallback nếu chưa cấu hình Supabase, rồi làm trống form để bảo mật dữ liệu cũ
+            if (!supabaseClient) {
+              const localMap = readLocalRecords();
+              localMap[currentDate] = entryToPersist;
+              writeLocalRecords(localMap);
+            }
+            currentEntry = createEmptyEntry();
+            renderFormFromCurrentEntry();
+            showToast(
+              supabaseClient
+                ? `Đã gửi & gộp nhật ký ngày ${formatShortDate(currentDate)} thành công!`
+                : `Đã lưu & gộp tạm nhật ký ngày ${formatShortDate(currentDate)}!`,
+              'success'
+            );
+          }
+        } catch (err) {
+          console.error('Lỗi khi lưu dữ liệu:', err);
+          // Fallback lưu cục bộ để người dùng không bị mất công nhập
+          const localMap = readLocalRecords();
+          localMap[currentDate] = userRole === 'guest' && localMap[currentDate]
+            ? smartMergeEntries(localMap[currentDate], currentEntry)
+            : normalizeEntry(currentEntry);
+          writeLocalRecords(localMap);
+          if (userRole === 'admin') {
+            allRecords = localMap;
+            updateHistoryCountPill();
+          }
+          setConnectionStatus('error', err.message || 'Lỗi lưu Supabase');
+          showToast('Lỗi gửi Supabase, đã lưu tạm cục bộ trên máy!', 'error');
+        } finally {
+          isSaving = false;
+          setSaveButtonsLoading(false);
+        }
+      }
+
+      /** Xóa một ngày trên Supabase & cục bộ (Admin) */
+      async function deleteRecordByDate(dateStr) {
+        try {
+          if (supabaseClient) {
+            setConnectionStatus('syncing', 'Đang xóa dữ liệu trên Supabase...');
+            const { error } = await supabaseClient
+              .from('baby_logs')
+              .delete()
+              .eq('log_date', dateStr);
+
+            if (error) throw error;
+            setConnectionStatus('connected', `Đã xóa ngày ${formatShortDate(dateStr)} trên Supabase.`);
+          }
+
+          delete allRecords[dateStr];
+          writeLocalRecords(allRecords);
+          updateHistoryCountPill();
+
+          if (currentDate === dateStr) {
+            loadDateIntoForm(currentDate);
+          }
+          renderHistoryTab();
+          if (currentTab === 'charts') renderChartsTab();
+
+          showToast(`Đã xóa nhật ký ngày ${formatShortDate(dateStr)}.`, 'success');
+        } catch (err) {
+          console.error('Lỗi xóa bản ghi:', err);
+          setConnectionStatus('error', err.message || 'Lỗi xóa trên Supabase');
+          showToast('Không thể xóa trên Supabase: ' + (err.message || 'Lỗi mạng'), 'error');
+        }
+      }
+
+      function setSaveButtonsLoading(loading) {
+        document.querySelectorAll('.save-trigger-btn').forEach((btn) => {
+          btn.disabled = loading;
+          if (loading) {
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            btn.innerHTML = `
+              <svg class="w-4 h-4 animate-spin shrink-0" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+              </svg>
+              <span>Đang lưu...</span>
+            `;
+          } else {
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            btn.innerHTML = `
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Lưu dữ liệu</span>
+            `;
+          }
+        });
+      }
+
+      /* ===================================================================
+       * 6. XÁC THỰC ADMIN & CHẾ ĐỘ KHÁCH
+       * =================================================================== */
+      function checkSavedAdminSession() {
+        try {
+          if (localStorage.getItem(AUTH_STORAGE_KEY) === 'admin') return true;
+          if (sessionStorage.getItem(AUTH_STORAGE_KEY) === 'admin') return true;
+        } catch (err) {
+          console.warn('Lỗi đọc phiên đăng nhập:', err);
+        }
+        return false;
+      }
+
+      async function enterAppAs(role) {
+        userRole = role;
+        document.getElementById('loginScreen').classList.add('hidden');
+        const shell = document.getElementById('appShell');
+        shell.classList.remove('hidden');
+        shell.classList.add('flex');
+
+        const isAdmin = role === 'admin';
+        const roleBadge = document.getElementById('roleBadge');
+        const desktopNav = document.getElementById('desktopNav');
+        const mobileNav = document.getElementById('mobileBottomNav');
+        const supaBtn = document.getElementById('openSupabaseModalBtn');
+        const guestBanner = document.getElementById('guestBanner');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutLabel = document.getElementById('logoutBtnLabel');
+
+        if (isAdmin) {
+          roleBadge.textContent = 'Admin';
+          roleBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800 shrink-0';
+          desktopNav.classList.remove('md:hidden');
+          desktopNav.classList.add('hidden', 'md:flex');
+          mobileNav.classList.remove('hidden');
+          supaBtn.classList.remove('hidden');
+          guestBanner.classList.add('hidden');
+          logoutBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-semibold transition';
+          logoutLabel.textContent = 'Đăng xuất';
+        } else {
+          roleBadge.textContent = 'Khách';
+          roleBadge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 shrink-0';
+          desktopNav.classList.remove('md:flex');
+          desktopNav.classList.add('hidden');
+          mobileNav.classList.add('hidden');
+          supaBtn.classList.add('hidden');
+          guestBanner.classList.remove('hidden');
+          logoutBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[#f0fdfa] hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition';
+          logoutLabel.textContent = 'Đăng nhập Admin';
+        }
+
+        // Khởi tạo Supabase Client
+        const hasClient = initSupabaseClient();
+
+        if (isAdmin) {
+          if (hasClient) {
+            await fetchAllFromSupabase(false);
+          } else {
+            allRecords = readLocalRecords();
+            updateHistoryCountPill();
+          }
+          loadDateIntoForm(currentDate);
+          switchTab('daily');
+        } else {
+          // Chế độ Khách: Tuyệt đối không tải allRecords lên UI
+          allRecords = {};
+          currentDate = getTodayStr();
+          currentEntry = createEmptyEntry();
+          if (hasClient) setConnectionStatus('connected');
+          renderFormFromCurrentEntry();
+          switchTab('daily');
+        }
+      }
+
+      function logoutToLoginScreen() {
+        try {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+          sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        } catch (err) {
+          console.warn(err);
+        }
+        userRole = null;
+        allRecords = {};
+        destroyAllCharts();
+
+        const shell = document.getElementById('appShell');
+        shell.classList.add('hidden');
+        shell.classList.remove('flex');
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('loginErrorBox').classList.add('hidden');
+      }
+
+      /* ===================================================================
+       * 7. ĐIỀU HƯỚNG TAB (DAILY / CHARTS / HISTORY)
+       * =================================================================== */
+      function switchTab(tabName) {
+        if (userRole !== 'admin' && tabName !== 'daily') {
+          return;
+        }
+        currentTab = tabName;
+
+        document.getElementById('tabDaily').classList.toggle('hidden', tabName !== 'daily');
+        document.getElementById('tabCharts').classList.toggle('hidden', tabName !== 'charts');
+        document.getElementById('tabHistory').classList.toggle('hidden', tabName !== 'history');
+
+        // Cập nhật giao diện nút Desktop
+        document.querySelectorAll('.nav-tab-desktop').forEach((btn) => {
+          const active = btn.dataset.navTab === tabName;
+          btn.className = active
+            ? 'nav-tab-desktop flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white text-[#0d9488] shadow-xs'
+            : 'nav-tab-desktop flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+        });
+
+        // Cập nhật giao diện nút Mobile Bottom Nav
+        document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+          const active = btn.dataset.navTab === tabName;
+          btn.className = active
+            ? 'nav-tab-mobile flex flex-col items-center justify-center gap-1 text-[#0d9488] font-bold transition'
+            : 'nav-tab-mobile flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition';
+        });
+
+        if (tabName === 'charts') {
+          renderChartsTab();
+        } else if (tabName === 'history') {
+          renderHistoryTab();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateHistoryCountPill() {
+        const pill = document.getElementById('historyCountPill');
+        if (pill) pill.textContent = String(Object.keys(allRecords).length);
+      }
+
+      /* ===================================================================
+       * 8. RENDER GIAO DIỆN TAB 1 - NHẬP LIỆU HÀNG NGÀY
+       * =================================================================== */
+      function loadDateIntoForm(dateStr) {
+        currentDate = dateStr;
+        if (userRole === 'admin' && allRecords[dateStr]) {
+          currentEntry = normalizeEntry(allRecords[dateStr]);
+        } else {
+          // Ở chế độ khách hoặc ngày chưa có dữ liệu: luôn hiển thị form trống
+          currentEntry = createEmptyEntry();
+        }
+        renderFormFromCurrentEntry();
+      }
+
+      function renderFormFromCurrentEntry() {
+        document.getElementById('datePicker').value = currentDate;
+        document.getElementById('formattedDateLabel').textContent = formatVietnameseDate(currentDate);
+        document.getElementById('footerSaveDateText').textContent = formatShortDate(currentDate);
+
+        document.getElementById('weightInput').value = currentEntry.weight;
+        document.getElementById('dailyNotesInput').value = currentEntry.notes;
+
+        document.getElementById('stoolCountInput').value = currentEntry.stool.count;
+        document.getElementById('urineCountInput').value = currentEntry.urine.count;
+        renderStoolSelector();
+        renderUrineSelector();
+
+        document.getElementById('tempForeheadMorning').value = currentEntry.tempForehead.morning;
+        document.getElementById('tempForeheadAfternoon').value = currentEntry.tempForehead.afternoon;
+        document.getElementById('tempFootMorning').value = currentEntry.tempFoot.morning;
+        document.getElementById('tempFootAfternoon').value = currentEntry.tempFoot.afternoon;
+        updateAllTempBadges();
+
+        renderMealsSection();
+
+        document.getElementById('sleepDayInput').value = currentEntry.sleep.day;
+        document.getElementById('sleepNightInput').value = currentEntry.sleep.night;
+
+        updateDailySummaryDisplays();
+      }
+
+      function renderStoolSelector() {
+        const group = document.getElementById('stoolLevelGroup');
+        const descBox = document.getElementById('stoolDescBox');
+        const selected = currentEntry.stool.level;
+
+        group.innerHTML = STOOL_LEVELS.map((item) => {
+          const isActive = selected === item.level;
+          const styleAttr = isActive
+            ? `background-color:${item.bg}; border-color:${item.border}; color:${item.text};`
+            : '';
+          const cls = isActive
+            ? 'ring-2 ring-teal-500/40 shadow-xs scale-[1.04]'
+            : 'bg-white border-slate-200 text-slate-700 hover:border-teal-300 hover:bg-[#f0fdfa]';
+          return `
+            <button
+              type="button"
+              data-stool-level="${item.level}"
+              aria-pressed="${isActive}"
+              style="${styleAttr}"
+              class="h-11 rounded-xl border font-bold text-sm transition flex flex-col items-center justify-center ${cls}"
+            >
+              <span>${item.level}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (selected) {
+          const info = STOOL_LEVELS.find((x) => x.level === selected);
+          descBox.style.backgroundColor = info.bg;
+          descBox.style.borderColor = info.border;
+          descBox.style.color = info.text;
+          descBox.className = 'text-xs rounded-xl px-3 py-2 border min-h-[40px] flex items-center justify-between gap-2 font-medium';
+          descBox.innerHTML = `
+            <span><strong>Mức ${info.level}:</strong> ${info.label}</span>
+            <span class="text-[11px] font-bold shrink-0">${info.note}</span>
+          `;
+        } else {
+          descBox.removeAttribute('style');
+          descBox.className = 'text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center';
+          descBox.textContent = 'Chạm số từ 1 đến 7 để chọn mức độ khuôn phân';
+        }
+      }
+
+      function renderUrineSelector() {
+        const group = document.getElementById('urineLevelGroup');
+        const descBox = document.getElementById('urineDescBox');
+        const selected = currentEntry.urine.level;
+
+        group.innerHTML = URINE_LEVELS.map((item) => {
+          const isActive = selected === item.level;
+          const cls = isActive
+            ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-200 shadow-xs scale-[1.04]'
+            : 'bg-white border-slate-200 hover:border-amber-300';
+          return `
+            <button
+              type="button"
+              data-urine-level="${item.level}"
+              aria-pressed="${isActive}"
+              class="h-12 rounded-xl border transition flex flex-col items-center justify-center gap-1 ${cls}"
+            >
+              <span class="w-4 h-4 rounded-full border shrink-0" style="background-color:${item.color}; border-color:${item.border}"></span>
+              <span class="text-xs font-bold text-slate-700 leading-none">${item.level}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (selected) {
+          const info = URINE_LEVELS.find((x) => x.level === selected);
+          descBox.className = 'text-xs rounded-xl px-3 py-2 bg-amber-50/70 border border-amber-200 text-slate-800 min-h-[40px] flex items-center justify-between gap-2 font-medium';
+          descBox.innerHTML = `
+            <span class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full border shrink-0" style="background-color:${info.color}; border-color:${info.border}"></span>
+              <span><strong>Mức ${info.level}:</strong> ${info.label}</span>
+            </span>
+            <span class="text-[11px] font-bold text-amber-800 shrink-0">${info.note}</span>
+          `;
+        } else {
+          descBox.className = 'text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center';
+          descBox.textContent = 'Chạm mức 1 đến 6 theo màu nước tiểu của bé';
+        }
+      }
+
+      /** Cập nhật nhãn cảnh báo nhiệt độ trán (cam >=37.5, đỏ >=38.5) và chân (<35.5 lạnh / >=37.5 ấm nóng) */
+      function updateTempBadge(inputId, badgeId, isForehead) {
+        const inputEl = document.getElementById(inputId);
+        const badge = document.getElementById(badgeId);
+        const val = toNullableNum(inputEl.value);
+
+        inputEl.classList.remove('border-rose-400', 'bg-rose-50/50', 'text-rose-700', 'border-amber-400', 'bg-amber-50/50', 'text-amber-800', 'border-sky-300', 'bg-sky-50/40');
+        badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-md hidden';
+
+        if (val === null) return;
+
+        badge.classList.remove('hidden');
+        if (isForehead) {
+          if (val >= 38.5) {
+            badge.textContent = 'Sốt cao';
+            badge.classList.add('bg-rose-100', 'text-rose-700');
+            inputEl.classList.add('border-rose-400', 'bg-rose-50/50', 'text-rose-700');
+          } else if (val >= 37.5) {
+            badge.textContent = 'Sốt nhẹ';
+            badge.classList.add('bg-amber-100', 'text-amber-800');
+            inputEl.classList.add('border-amber-400', 'bg-amber-50/50', 'text-amber-800');
+          } else if (val >= 35.8) {
+            badge.textContent = 'Bình thường';
+            badge.classList.add('bg-emerald-100', 'text-emerald-700');
+          } else {
+            badge.textContent = 'Thấp';
+            badge.classList.add('bg-sky-100', 'text-sky-700');
+          }
+        } else {
+          if (val >= 37.5) {
+            badge.textContent = 'Ấm nóng';
+            badge.classList.add('bg-amber-100', 'text-amber-800');
+            inputEl.classList.add('border-amber-400', 'bg-amber-50/50', 'text-amber-800');
+          } else if (val < 35.5) {
+            badge.textContent = 'Lạnh chân';
+            badge.classList.add('bg-sky-100', 'text-sky-700');
+            inputEl.classList.add('border-sky-300', 'bg-sky-50/40');
+          } else {
+            badge.textContent = 'Bình thường';
+            badge.classList.add('bg-emerald-100', 'text-emerald-700');
+          }
+        }
+      }
+
+      function updateAllTempBadges() {
+        updateTempBadge('tempForeheadMorning', 'badgeForeheadMorning', true);
+        updateTempBadge('tempForeheadAfternoon', 'badgeForeheadAfternoon', true);
+        updateTempBadge('tempFootMorning', 'badgeFootMorning', false);
+        updateTempBadge('tempFootAfternoon', 'badgeFootAfternoon', false);
+      }
+
+      function renderMealsSection() {
+        const container = document.getElementById('mealsContainer');
+        container.innerHTML = MEAL_SLOTS.map((slot) => {
+          const rows = currentEntry.meals[slot.key] || [{ name: '', grams: '' }];
+          const subtotal = calcMealTotal(currentEntry, slot.key);
+
+          const rowsHtml = rows.map((row, idx) => `
+            <div class="flex items-center gap-1.5 meal-row" data-meal="${slot.key}" data-idx="${idx}">
+              <input
+                type="text"
+                data-field="name"
+                value="${escapeHtml(row.name)}"
+                placeholder="Tên món ăn..."
+                aria-label="Tên món buổi ${slot.label}"
+                class="flex-1 min-w-0 h-10 px-2.5 rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm text-slate-800 focus:outline-none transition"
+              />
+              <div class="relative w-20 sm:w-24 shrink-0">
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  data-field="grams"
+                  value="${escapeHtml(row.grams)}"
+                  placeholder="0"
+                  aria-label="Lượng gram buổi ${slot.label}"
+                  class="w-full h-10 pl-2 pr-6 text-right rounded-xl bg-white border border-slate-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-sm font-bold text-slate-800 focus:outline-none transition"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-medium pointer-events-none">g</span>
+              </div>
+              <button
+                type="button"
+                data-delete-row="${slot.key}"
+                data-row-idx="${idx}"
+                title="Xóa dòng"
+                aria-label="Xóa dòng món ăn"
+                class="w-9 h-10 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 active:scale-95 flex items-center justify-center transition shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+              </button>
+            </div>
+          `).join('');
+
+          return `
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 flex flex-col justify-between overflow-hidden">
+              <div class="px-3.5 py-3 bg-white border-b border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full ${slot.dot}"></span>
+                  <h3 class="font-bold text-slate-800 text-sm sm:text-base">${slot.label}</h3>
+                </div>
+                <span id="mealSubtotal-${slot.key}" class="text-xs font-bold px-2.5 py-1 rounded-lg ${slot.badge}">
+                  ${formatCleanNumber(subtotal)} g
+                </span>
+              </div>
+
+              <div class="p-3 space-y-2 flex-1" id="mealRows-${slot.key}">
+                <div class="flex items-center gap-1.5 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                  <span class="flex-1">Tên món</span>
+                  <span class="w-20 sm:w-24 text-right pr-1">Lượng (g)</span>
+                  <span class="w-9"></span>
+                </div>
+                ${rowsHtml}
+              </div>
+
+              <div class="px-3 pb-3 pt-1">
+                <button
+                  type="button"
+                  data-add-row="${slot.key}"
+                  class="w-full py-2.5 px-3 rounded-xl border border-dashed border-teal-300 bg-white hover:bg-[#f0fdfa] text-[#0d9488] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-[0.99] transition"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                  <span>Thêm món</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateDailySummaryDisplays() {
+        // Cân nặng nhanh
+        const w = toNullableNum(currentEntry.weight);
+        document.getElementById('quickWeightVal').textContent = w !== null ? `${formatCleanNumber(w)} kg` : '—';
+
+        // Tổng ăn từng buổi & cả ngày
+        MEAL_SLOTS.forEach((slot) => {
+          const el = document.getElementById(`mealSubtotal-${slot.key}`);
+          if (el) el.textContent = `${formatCleanNumber(calcMealTotal(currentEntry, slot.key))} g`;
+        });
+        const food = calcFoodStats(currentEntry);
+        document.getElementById('quickFoodVal').textContent = `${formatCleanNumber(food.totalGrams)} g`;
+        document.getElementById('sectionFoodGrandTotal').textContent = `${formatCleanNumber(food.totalGrams)} g`;
+
+        // Tổng ngủ & tỷ lệ
+        const sleep = calcSleepStats(currentEntry);
+        document.getElementById('quickSleepVal').textContent = `${formatCleanNumber(sleep.total)} giờ`;
+        document.getElementById('sectionSleepGrandTotal').textContent = `${formatCleanNumber(sleep.total)} giờ`;
+        document.getElementById('sleepRatioText').textContent = `Ban ngày: ${formatCleanNumber(sleep.day)}h • Ban đêm: ${formatCleanNumber(sleep.night)}h`;
+
+        const dayBar = document.getElementById('sleepBarDay');
+        const nightBar = document.getElementById('sleepBarNight');
+        if (sleep.total > 0) {
+          dayBar.style.width = `${(sleep.day / sleep.total) * 100}%`;
+          nightBar.style.width = `${(sleep.night / sleep.total) * 100}%`;
+        } else {
+          dayBar.style.width = '0%';
+          nightBar.style.width = '0%';
+        }
+
+        // Nhiệt trán cao nhất
+        const maxTemp = calcMaxForeheadTemp(currentEntry);
+        const tempValEl = document.getElementById('quickMaxTempVal');
+        if (maxTemp !== null) {
+          tempValEl.textContent = `${formatCleanNumber(maxTemp)} °C`;
+          tempValEl.className = maxTemp >= 38.5
+            ? 'text-base sm:text-lg font-extrabold text-rose-600 truncate'
+            : maxTemp >= 37.5
+              ? 'text-base sm:text-lg font-extrabold text-amber-700 truncate'
+              : 'text-base sm:text-lg font-extrabold text-emerald-700 truncate';
+        } else {
+          tempValEl.textContent = '—';
+          tempValEl.className = 'text-base sm:text-lg font-extrabold text-slate-400 truncate';
+        }
+      }
+
+      /* ===================================================================
+       * 9. TAB 2 - BIỂU ĐỒ (CHART.JS V4) & QUẢN LÝ DARK MODE
+       * =================================================================== */
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+        } catch (err) {
+          return 'light';
+        }
+      }
+
+      function isDarkMode() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      function updateThemeToggleIcons() {
+        const dark = isDarkMode();
+        document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+          const moon = btn.querySelector('.theme-icon-moon');
+          const sun = btn.querySelector('.theme-icon-sun');
+          const label = btn.querySelector('.theme-toggle-label');
+          if (moon) moon.classList.toggle('hidden', dark);
+          if (sun) sun.classList.toggle('hidden', !dark);
+          if (label) {
+            const isShort = label.dataset.shortLabel === 'true';
+            label.textContent = dark
+              ? (isShort ? 'Sáng' : 'Chế độ sáng')
+              : (isShort ? 'Tối' : 'Chế độ tối');
+          }
+        });
+      }
+
+      function applyTheme(theme, persist = true) {
+        const dark = theme === 'dark';
+        if (dark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light');
+          } catch (err) {
+            console.warn('Không thể lưu chế độ giao diện:', err);
+          }
+        }
+        updateThemeToggleIcons();
+
+        // Cập nhật màu trục, lưới, tooltip và đường cảnh báo của tất cả biểu đồ ngay lập tức
+        if (userRole === 'admin' && currentTab === 'charts') {
+          renderChartsTab();
+        }
+      }
+
+      function toggleTheme() {
+        applyTheme(isDarkMode() ? 'light' : 'dark', true);
+      }
+
+      /** Định dạng số sạch trên trục & tooltip, loại bỏ sai số dấu phẩy động JS */
+      function formatTickDecimal(value, decimals) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return '';
+        return parseFloat(num.toFixed(decimals));
+      }
+
+      /** Plugin Chart.js vẽ đường tham chiếu nét đứt ngang tại mức 37.5°C */
+      const feverReferenceLinePlugin = {
+        id: 'feverReferenceLine',
+        afterDatasetsDraw(chart) {
+          const yScale = chart.scales && chart.scales.y;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const feverTemp = 37.5;
+          if (feverTemp < yScale.min || feverTemp > yScale.max) return;
+
+          const dark = isDarkMode();
+          const yPixel = yScale.getPixelForValue(feverTemp);
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = dark ? '#fbbf24' : '#f59e0b';
+          ctx.moveTo(area.left, yPixel);
+          ctx.lineTo(area.right, yPixel);
+          ctx.stroke();
+
+          // Nhãn nhỏ ghi chú 37.5°C
+          ctx.setLineDash([]);
+          ctx.font = '600 10px "Be Vietnam Pro", sans-serif';
+          const label = '37.5°C (Sốt nhẹ)';
+          const textWidth = ctx.measureText(label).width;
+          const boxX = area.right - textWidth - 10;
+          const boxY = yPixel - 18;
+          ctx.fillStyle = dark ? 'rgba(120, 53, 15, 0.92)' : 'rgba(254, 243, 199, 0.94)';
+          ctx.fillRect(boxX - 4, boxY - 2, textWidth + 8, 15);
+          ctx.fillStyle = dark ? '#fde68a' : '#b45309';
+          ctx.fillText(label, boxX, boxY + 9);
+          ctx.restore();
+        },
+      };
+
+      function destroyAllCharts() {
+        Object.keys(chartInstances).forEach((k) => {
+          if (chartInstances[k]) {
+            chartInstances[k].destroy();
+            chartInstances[k] = null;
+          }
+        });
+      }
+
+      /** Tạo danh sách N ngày liên tiếp kết thúc ở ngày mới nhất (tối thiểu là hôm nay) */
+      function buildDateWindow(numDays) {
+        const allDates = Object.keys(allRecords).sort();
+        const today = getTodayStr();
+        const latestLogged = allDates.length > 0 ? allDates[allDates.length - 1] : today;
+        const endDate = latestLogged > today ? latestLogged : today;
+
+        const list = [];
+        for (let i = numDays - 1; i >= 0; i--) {
+          list.push(shiftDateStr(endDate, -i));
+        }
+        return list;
+      }
+
+      function renderChartsTab() {
+        if (typeof window.Chart === 'undefined') {
+          showToast('Chưa tải được thư viện Chart.js, vui lòng kiểm tra mạng.', 'error');
+          return;
+        }
+
+        document.getElementById('chartRangeSubtitle').textContent = `Thống kê trực quan ${chartRangeDays} ngày gần nhất`;
+
+        const dateList = buildDateWindow(chartRangeDays);
+        const labels = dateList.map((d) => formatChartDate(d));
+
+        const weights = [];
+        const foreheadMorning = [];
+        const foreheadAfternoon = [];
+        const footMorning = [];
+        const footAfternoon = [];
+        const foodTotals = [];
+        const sleepTotals = [];
+
+        dateList.forEach((d) => {
+          const rec = allRecords[d];
+          if (!rec) {
+            weights.push(null);
+            foreheadMorning.push(null);
+            foreheadAfternoon.push(null);
+            footMorning.push(null);
+            footAfternoon.push(null);
+            foodTotals.push(0);
+            sleepTotals.push(null);
+            return;
+          }
+          weights.push(toNullableNum(rec.weight));
+          foreheadMorning.push(toNullableNum(rec.tempForehead.morning));
+          foreheadAfternoon.push(toNullableNum(rec.tempForehead.afternoon));
+          footMorning.push(toNullableNum(rec.tempFoot.morning));
+          footAfternoon.push(toNullableNum(rec.tempFoot.afternoon));
+
+          const f = calcFoodStats(rec).totalGrams;
+          foodTotals.push(f);
+          const s = calcSleepStats(rec).total;
+          sleepTotals.push(s > 0 ? s : null);
+        });
+
+        // Cập nhật 4 thẻ KPI thống kê
+        updateChartsKpis(weights, foodTotals, sleepTotals, foreheadMorning, foreheadAfternoon);
+
+        // Hủy biểu đồ cũ trước khi vẽ mới
+        destroyAllCharts();
+
+        const dark = isDarkMode();
+        const baseFont = { family: '"Be Vietnam Pro", sans-serif', size: 11 };
+        const tickColor = dark ? '#94a3b8' : '#64748b';
+        const gridColor = dark ? 'rgba(51, 65, 85, 0.65)' : '#f1f5f9';
+        const pointInnerBg = dark ? '#1e293b' : '#ffffff';
+        const weightLineColor = dark ? '#2dd4bf' : '#0d9488';
+        const weightFillColor = dark ? 'rgba(45, 212, 191, 0.16)' : 'rgba(13, 148, 136, 0.12)';
+        const foodTickColor = dark ? '#34d399' : '#059669';
+        const sleepTickColor = dark ? '#a5b4fc' : '#4f46e5';
+        const sleepLineColor = dark ? '#818cf8' : '#4f46e5';
+        const tooltipTheme = {
+          backgroundColor: dark ? '#0f172a' : 'rgba(15, 23, 42, 0.92)',
+          titleColor: '#f8fafc',
+          bodyColor: '#e2e8f0',
+          borderColor: dark ? '#334155' : 'transparent',
+          borderWidth: dark ? 1 : 0,
+        };
+
+        // 1. BIỂU ĐỒ CÂN NẶNG (KG)
+        const validWeights = weights.filter((v) => v !== null);
+        const wMin = validWeights.length ? Math.max(0, Math.floor((Math.min(...validWeights) - 0.5) * 10) / 10) : 0;
+        const wMax = validWeights.length ? Math.ceil((Math.max(...validWeights) + 0.5) * 10) / 10 : 15;
+
+        chartInstances.weight = new Chart(document.getElementById('weightChartCanvas'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Cân nặng (kg)',
+              data: weights,
+              borderColor: weightLineColor,
+              backgroundColor: weightFillColor,
+              borderWidth: 2.8,
+              pointBackgroundColor: pointInnerBg,
+              pointBorderColor: weightLineColor,
+              pointBorderWidth: 2.5,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              fill: true,
+              tension: 0.3,
+              spanGaps: true,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => ctx.parsed.y !== null
+                    ? `Cân nặng: ${formatTickDecimal(ctx.parsed.y, 2)} kg`
+                    : 'Chưa ghi nhận',
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              y: {
+                suggestedMin: wMin,
+                suggestedMax: wMax,
+                grid: { color: gridColor },
+                ticks: {
+                  font: baseFont,
+                  color: tickColor,
+                  callback: (value) => `${formatTickDecimal(value, 2)} kg`,
+                },
+              },
+            },
+          },
+        });
+
+        // 2. BIỂU ĐỒ NHIỆT ĐỘ TRÁN (°C) - SÁNG (#2563eb) & CHIỀU (#ef4444) + ĐƯỜNG 37.5°C
+        const allForehead = [...foreheadMorning, ...foreheadAfternoon].filter((v) => v !== null);
+        const fMin = allForehead.length ? Math.min(35.5, Math.floor((Math.min(...allForehead) - 0.3) * 10) / 10) : 35.5;
+        const fMax = allForehead.length ? Math.max(38.2, Math.ceil((Math.max(...allForehead) + 0.3) * 10) / 10) : 38.5;
+
+        chartInstances.forehead = new Chart(document.getElementById('foreheadTempChartCanvas'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Buổi sáng (°C)',
+                data: foreheadMorning,
+                borderColor: dark ? '#60a5fa' : '#2563eb',
+                backgroundColor: dark ? '#60a5fa' : '#2563eb',
+                borderWidth: 2.5,
+                pointBackgroundColor: pointInnerBg,
+                pointBorderColor: dark ? '#60a5fa' : '#2563eb',
+                pointBorderWidth: 2.2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.25,
+                spanGaps: true,
+              },
+              {
+                label: 'Buổi chiều (°C)',
+                data: foreheadAfternoon,
+                borderColor: dark ? '#f87171' : '#ef4444',
+                backgroundColor: dark ? '#f87171' : '#ef4444',
+                borderWidth: 2.5,
+                pointBackgroundColor: dark ? '#f87171' : '#ef4444',
+                pointBorderColor: pointInnerBg,
+                pointBorderWidth: 1.8,
+                pointRadius: 4.5,
+                pointHoverRadius: 6.5,
+                tension: 0.25,
+                spanGaps: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => `${ctx.dataset.label.replace(' (°C)', '')}: ${ctx.parsed.y !== null ? formatTickDecimal(ctx.parsed.y, 1) + ' °C' : '—'}`,
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              y: {
+                suggestedMin: fMin,
+                suggestedMax: fMax,
+                grid: { color: gridColor },
+                ticks: {
+                  font: baseFont,
+                  color: tickColor,
+                  callback: (value) => `${formatTickDecimal(value, 1)}°C`,
+                },
+              },
+            },
+          },
+          plugins: [feverReferenceLinePlugin],
+        });
+
+        // 3. BIỂU ĐỒ NHIỆT ĐỘ CHÂN (°C) - SÁNG (#10b981) & CHIỀU (#8b5cf6)
+        const allFoot = [...footMorning, ...footAfternoon].filter((v) => v !== null);
+        const ftMin = allFoot.length ? Math.min(34.5, Math.floor((Math.min(...allFoot) - 0.3) * 10) / 10) : 34.5;
+        const ftMax = allFoot.length ? Math.max(37.5, Math.ceil((Math.max(...allFoot) + 0.3) * 10) / 10) : 37.5;
+
+        chartInstances.foot = new Chart(document.getElementById('footTempChartCanvas'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Buổi sáng (°C)',
+                data: footMorning,
+                borderColor: dark ? '#34d399' : '#10b981',
+                backgroundColor: dark ? '#34d399' : '#10b981',
+                borderWidth: 2.5,
+                pointBackgroundColor: pointInnerBg,
+                pointBorderColor: dark ? '#34d399' : '#10b981',
+                pointBorderWidth: 2.2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.25,
+                spanGaps: true,
+              },
+              {
+                label: 'Buổi chiều (°C)',
+                data: footAfternoon,
+                borderColor: dark ? '#a78bfa' : '#8b5cf6',
+                backgroundColor: dark ? '#a78bfa' : '#8b5cf6',
+                borderWidth: 2.5,
+                pointBackgroundColor: dark ? '#a78bfa' : '#8b5cf6',
+                pointBorderColor: pointInnerBg,
+                pointBorderWidth: 1.8,
+                pointRadius: 4.5,
+                pointHoverRadius: 6.5,
+                tension: 0.25,
+                spanGaps: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => `${ctx.dataset.label.replace(' (°C)', '')}: ${ctx.parsed.y !== null ? formatTickDecimal(ctx.parsed.y, 1) + ' °C' : '—'}`,
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              y: {
+                suggestedMin: ftMin,
+                suggestedMax: ftMax,
+                grid: { color: gridColor },
+                ticks: {
+                  font: baseFont,
+                  color: tickColor,
+                  callback: (value) => `${formatTickDecimal(value, 1)}°C`,
+                },
+              },
+            },
+          },
+        });
+
+        // 4. BIỂU ĐỒ KẾT HỢP: LƯỢNG ĂN (CỘT - G) & GIỜ NGỦ (ĐƯỜNG - H)
+        chartInstances.foodSleep = new Chart(document.getElementById('foodSleepChartCanvas'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Lượng ăn (g)',
+                data: foodTotals,
+                backgroundColor: dark ? 'rgba(52, 211, 153, 0.42)' : 'rgba(16, 185, 129, 0.45)',
+                borderColor: dark ? '#34d399' : '#10b981',
+                borderWidth: 1.5,
+                borderRadius: 6,
+                yAxisID: 'yFood',
+                order: 2,
+              },
+              {
+                type: 'line',
+                label: 'Giấc ngủ (giờ)',
+                data: sleepTotals,
+                borderColor: sleepLineColor,
+                backgroundColor: sleepLineColor,
+                borderWidth: 2.6,
+                pointBackgroundColor: pointInnerBg,
+                pointBorderColor: sleepLineColor,
+                pointBorderWidth: 2.2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                tension: 0.3,
+                spanGaps: true,
+                yAxisID: 'ySleep',
+                order: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => {
+                    if (ctx.dataset.yAxisID === 'yFood') {
+                      return `Lượng ăn: ${Math.round(Number(ctx.parsed.y || 0))} g`;
+                    }
+                    return `Giấc ngủ: ${ctx.parsed.y !== null ? formatTickDecimal(ctx.parsed.y, 1) + ' giờ' : '—'}`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              yFood: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                grid: { color: gridColor },
+                ticks: {
+                  font: baseFont,
+                  color: foodTickColor,
+                  callback: (value) => `${Math.round(Number(value))}g`,
+                },
+              },
+              ySleep: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                suggestedMax: 16,
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  font: baseFont,
+                  color: sleepTickColor,
+                  callback: (value) => `${formatTickDecimal(value, 1)}h`,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      function updateChartsKpis(weights, foodTotals, sleepTotals, fMorning, fAfternoon) {
+        // Cân nặng mới nhất & tăng giảm trong kỳ
+        const validWeights = weights.filter((v) => v !== null);
+        const kpiW = document.getElementById('kpiWeightLatest');
+        const kpiWDiff = document.getElementById('kpiWeightDiff');
+        if (validWeights.length > 0) {
+          const latest = validWeights[validWeights.length - 1];
+          kpiW.textContent = `${formatCleanNumber(latest)} kg`;
+          if (validWeights.length >= 2) {
+            const diff = Math.round((latest - validWeights[0]) * 100) / 100;
+            if (diff > 0) {
+              kpiWDiff.textContent = `+${formatCleanNumber(diff)} kg so với đầu kỳ`;
+              kpiWDiff.className = 'text-[11px] font-bold text-emerald-600';
+            } else if (diff < 0) {
+              kpiWDiff.textContent = `${formatCleanNumber(diff)} kg so với đầu kỳ`;
+              kpiWDiff.className = 'text-[11px] font-bold text-rose-600';
+            } else {
+              kpiWDiff.textContent = 'Giữ ổn định so với đầu kỳ';
+              kpiWDiff.className = 'text-[11px] font-semibold text-slate-500';
+            }
+          } else {
+            kpiWDiff.textContent = 'Cần thêm 1 ngày cân để so sánh';
+            kpiWDiff.className = 'text-[11px] font-medium text-slate-400';
+          }
+        } else {
+          kpiW.textContent = '—';
+          kpiWDiff.textContent = 'Chưa có dữ liệu cân nặng';
+          kpiWDiff.className = 'text-[11px] font-medium text-slate-400';
+        }
+
+        // Lượng ăn trung bình
+        const validFoods = foodTotals.filter((v) => v > 0);
+        document.getElementById('kpiFoodAvg').textContent = validFoods.length
+          ? `${formatCleanNumber(validFoods.reduce((a, b) => a + b, 0) / validFoods.length)} g`
+          : '—';
+        document.getElementById('kpiFoodDays').textContent = `${validFoods.length} ngày có ghi nhận`;
+
+        // Giấc ngủ trung bình
+        const validSleeps = sleepTotals.filter((v) => v !== null && v > 0);
+        document.getElementById('kpiSleepAvg').textContent = validSleeps.length
+          ? `${formatCleanNumber(validSleeps.reduce((a, b) => a + b, 0) / validSleeps.length)} giờ`
+          : '—';
+        document.getElementById('kpiSleepDays').textContent = `${validSleeps.length} ngày có ghi nhận`;
+
+        // Nhiệt độ trán cao nhất
+        const allF = [...fMorning, ...fAfternoon].filter((v) => v !== null);
+        const maxT = allF.length ? Math.max(...allF) : null;
+        const kpiT = document.getElementById('kpiMaxTemp');
+        const kpiTNote = document.getElementById('kpiMaxTempNote');
+        if (maxT !== null) {
+          kpiT.textContent = `${formatCleanNumber(maxT)} °C`;
+          if (maxT >= 38.5) {
+            kpiT.className = 'text-xl font-extrabold text-rose-600';
+            kpiTNote.textContent = 'Có đợt sốt cao (≥ 38.5°C)';
+          } else if (maxT >= 37.5) {
+            kpiT.className = 'text-xl font-extrabold text-amber-600';
+            kpiTNote.textContent = 'Có lúc sốt nhẹ (≥ 37.5°C)';
+          } else {
+            kpiT.className = 'text-xl font-extrabold text-emerald-600';
+            kpiTNote.textContent = 'Thân nhiệt ổn định';
+          }
+        } else {
+          kpiT.textContent = '—';
+          kpiT.className = 'text-xl font-extrabold text-slate-400';
+          kpiTNote.textContent = 'Chưa có dữ liệu nhiệt trán';
+        }
+      }
+
+      /* ===================================================================
+       * 10. TAB 3 - LỊCH SỬ DỮ LIỆU
+       * =================================================================== */
+      function getFilteredHistoryDates() {
+        const searchTerm = (document.getElementById('historySearchInput').value || '').trim().toLowerCase();
+        const monthVal = document.getElementById('historyMonthFilter').value || '';
+
+        return Object.keys(allRecords)
+          .sort((a, b) => b.localeCompare(a))
+          .filter((dateStr) => {
+            if (monthVal && !dateStr.startsWith(monthVal)) return false;
+            if (!searchTerm) return true;
+
+            const e = allRecords[dateStr];
+            const dateDisplay = formatShortDate(dateStr).toLowerCase();
+            if (dateStr.includes(searchTerm) || dateDisplay.includes(searchTerm)) return true;
+            if ((e.notes || '').toLowerCase().includes(searchTerm)) return true;
+
+            // Tìm theo tên món ăn trong 6 buổi
+            for (const slot of MEAL_SLOTS) {
+              if ((e.meals[slot.key] || []).some((r) => (r.name || '').toLowerCase().includes(searchTerm))) {
+                return true;
+              }
+            }
+            return false;
+          });
+      }
+
+      function renderHistoryTab() {
+        const dates = getFilteredHistoryDates();
+        const emptyState = document.getElementById('historyEmptyState');
+        const tableWrapper = document.getElementById('historyTableWrapper');
+        const cardsWrapper = document.getElementById('historyCardsWrapper');
+
+        if (dates.length === 0) {
+          emptyState.classList.remove('hidden');
+          tableWrapper.classList.add('hidden');
+          tableWrapper.classList.remove('md:block');
+          cardsWrapper.classList.add('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        tableWrapper.classList.add('hidden', 'md:block');
+        cardsWrapper.classList.remove('hidden');
+
+        // Bảng Desktop
+        document.getElementById('historyTableBody').innerHTML = dates.map((dateStr) => {
+          const e = allRecords[dateStr];
+          const food = calcFoodStats(e);
+          const sleep = calcSleepStats(e);
+          const maxF = calcMaxForeheadTemp(e);
+
+          const stoolTxt = (e.stool.level || e.stool.count > 0) ? `M${e.stool.level || '—'} • ${e.stool.count}l` : '—';
+          const urineTxt = (e.urine.level || e.urine.count > 0) ? `M${e.urine.level || '—'} • ${e.urine.count}l` : '—';
+          const fTempTxt = (e.tempForehead.morning || e.tempForehead.afternoon)
+            ? `${e.tempForehead.morning || '—'} / ${e.tempForehead.afternoon || '—'}°C`
+            : '—';
+          const footTempTxt = (e.tempFoot.morning || e.tempFoot.afternoon)
+            ? `${e.tempFoot.morning || '—'} / ${e.tempFoot.afternoon || '—'}°C`
+            : '—';
+          const tempCls = maxF >= 38.5 ? 'text-rose-600 font-bold' : maxF >= 37.5 ? 'text-amber-700 font-bold' : 'text-slate-700';
+
+          return `
+            <tr class="hover:bg-[#f0fdfa]/60 transition">
+              <td class="py-3.5 px-4 font-bold text-slate-800 whitespace-nowrap">
+                <div>${formatShortDate(dateStr)}</div>
+                ${e.notes ? `<div class="text-[11px] font-normal text-slate-400 truncate max-w-[150px]" title="${escapeHtml(e.notes)}">${escapeHtml(e.notes)}</div>` : ''}
+              </td>
+              <td class="py-3.5 px-3 font-bold text-[#0d9488] whitespace-nowrap">${e.weight ? escapeHtml(e.weight) + ' kg' : '—'}</td>
+              <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${stoolTxt}</td>
+              <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${urineTxt}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap ${tempCls}">${fTempTxt}</td>
+              <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${footTempTxt}</td>
+              <td class="py-3.5 px-3 font-bold text-emerald-700 whitespace-nowrap">${formatCleanNumber(food.totalGrams)} g</td>
+              <td class="py-3.5 px-3 whitespace-nowrap">
+                <span class="font-bold text-indigo-700">${formatCleanNumber(sleep.total)}h</span>
+                <span class="text-[11px] text-slate-400">(${formatCleanNumber(sleep.day)}+${formatCleanNumber(sleep.night)})</span>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-hist-edit="${dateStr}" class="px-2.5 py-1.5 rounded-xl bg-[#f0fdfa] hover:bg-teal-100 text-teal-800 border border-teal-200/70 text-xs font-semibold transition">Sửa</button>
+                  <button type="button" data-hist-copy="${dateStr}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Copy báo cáo</button>
+                  <button type="button" data-hist-delete="${dateStr}" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">Xóa</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Thẻ Mobile
+        cardsWrapper.innerHTML = dates.map((dateStr) => {
+          const e = allRecords[dateStr];
+          const food = calcFoodStats(e);
+          const sleep = calcSleepStats(e);
+          const maxF = calcMaxForeheadTemp(e);
+
+          const stoolTxt = (e.stool.level || e.stool.count > 0) ? `Mức ${e.stool.level || '—'} (${e.stool.count} lần)` : 'Chưa ghi';
+          const urineTxt = (e.urine.level || e.urine.count > 0) ? `Mức ${e.urine.level || '—'} (${e.urine.count} lần)` : 'Chưa ghi';
+          const fTempTxt = (e.tempForehead.morning || e.tempForehead.afternoon)
+            ? `S: ${e.tempForehead.morning || '—'} • C: ${e.tempForehead.afternoon || '—'}°C`
+            : 'Chưa ghi';
+          const footTempTxt = (e.tempFoot.morning || e.tempFoot.afternoon)
+            ? `S: ${e.tempFoot.morning || '—'} • C: ${e.tempFoot.afternoon || '—'}°C`
+            : 'Chưa ghi';
+
+          return `
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-800 text-sm">${formatVietnameseDate(dateStr)}</span>
+                ${maxF >= 37.5 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${maxF >= 38.5 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">Trán ${formatCleanNumber(maxF)}°C</span>` : ''}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-[#f0fdfa] border border-teal-100 py-2 px-1">
+                  <p class="text-[10px] font-medium text-teal-800">Cân nặng</p>
+                  <p class="text-sm font-extrabold text-[#0d9488]">${e.weight ? escapeHtml(e.weight) + ' kg' : '—'}</p>
+                </div>
+                <div class="rounded-xl bg-emerald-50 border border-emerald-100 py-2 px-1">
+                  <p class="text-[10px] font-medium text-emerald-800">Tổng ăn</p>
+                  <p class="text-sm font-extrabold text-emerald-700">${formatCleanNumber(food.totalGrams)} g</p>
+                </div>
+                <div class="rounded-xl bg-indigo-50 border border-indigo-100 py-2 px-1">
+                  <p class="text-[10px] font-medium text-indigo-800">Tổng ngủ</p>
+                  <p class="text-sm font-extrabold text-indigo-700">${formatCleanNumber(sleep.total)}h</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+                <div><span class="text-slate-400">Phân:</span> <strong class="text-slate-700">${stoolTxt}</strong></div>
+                <div><span class="text-slate-400">Tiểu:</span> <strong class="text-slate-700">${urineTxt}</strong></div>
+                <div><span class="text-slate-400">Trán:</span> <strong class="text-slate-700">${fTempTxt}</strong></div>
+                <div><span class="text-slate-400">Chân:</span> <strong class="text-slate-700">${footTempTxt}</strong></div>
+              </div>
+
+              ${e.notes ? `<p class="text-xs text-slate-500 italic">“${escapeHtml(e.notes)}”</p>` : ''}
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button type="button" data-hist-edit="${dateStr}" class="py-2 rounded-xl bg-[#f0fdfa] hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">Sửa</button>
+                <button type="button" data-hist-copy="${dateStr}" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Copy báo cáo</button>
+                <button type="button" data-hist-delete="${dateStr}" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Xóa</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ===================================================================
+       * 11. SAO CHÉP BÁO CÁO ZALO & XUẤT EXCEL (.CSV)
+       * =================================================================== */
+      function buildReportTextFor(dateStr, entry) {
+        const food = calcFoodStats(entry);
+        const sleep = calcSleepStats(entry);
+        const stoolInfo = STOOL_LEVELS.find((x) => x.level === entry.stool.level);
+        const urineInfo = URINE_LEVELS.find((x) => x.level === entry.urine.level);
+
+        const lines = [];
+        lines.push(`NHẬT KÝ THEO DÕI BÉ - ${formatVietnameseDate(dateStr).toUpperCase()}`);
+        if (entry.weight) lines.push(`• Cân nặng: ${entry.weight} kg`);
+
+        lines.push('');
+        lines.push('1. DẤU HIỆU CƠ THỂ');
+        lines.push(`- Khuôn phân: ${stoolInfo ? `Mức ${stoolInfo.level} (${stoolInfo.label})` : 'Chưa ghi'} | Số lần: ${entry.stool.count}`);
+        lines.push(`- Nước tiểu: ${urineInfo ? `Mức ${urineInfo.level} (${urineInfo.label})` : 'Chưa ghi'} | Số lần: ${entry.urine.count}`);
+        lines.push(`- Nhiệt độ trán: Sáng ${entry.tempForehead.morning || '—'}°C | Chiều ${entry.tempForehead.afternoon || '—'}°C`);
+        lines.push(`- Nhiệt độ chân: Sáng ${entry.tempFoot.morning || '—'}°C | Chiều ${entry.tempFoot.afternoon || '—'}°C`);
+
+        lines.push('');
+        lines.push(`2. LƯỢNG ĂN THEO THỰC ĐƠN (Tổng: ${formatCleanNumber(food.totalGrams)} g)`);
+        MEAL_SLOTS.forEach((slot) => {
+          const rows = (entry.meals[slot.key] || []).filter((r) => r.name.trim() !== '' || toNum(r.grams) > 0);
+          const subtotal = calcMealTotal(entry, slot.key);
+          if (rows.length > 0) {
+            const detail = rows
+              .map((r) => `${r.name.trim() || 'Món ăn'}${r.grams !== '' ? ` (${formatCleanNumber(toNum(r.grams))}g)` : ''}`)
+              .join(', ');
+            lines.push(`- ${slot.label} [${formatCleanNumber(subtotal)}g]: ${detail}`);
+          } else {
+            lines.push(`- ${slot.label}: —`);
+          }
+        });
+
+        lines.push('');
+        lines.push(`3. SỐ GIỜ NGỦ (Tổng: ${formatCleanNumber(sleep.total)} giờ)`);
+        lines.push(`- Ban ngày: ${formatCleanNumber(sleep.day)} giờ | Ban đêm: ${formatCleanNumber(sleep.night)} giờ`);
+
+        if (entry.notes && entry.notes.trim()) {
+          lines.push('');
+          lines.push(`Ghi chú: ${entry.notes.trim()}`);
+        }
+        return lines.join('\n');
+      }
+
+      /** Sao chép clipboard tương thích cả iFrame & GitHub Pages */
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(successMsg, 'success');
+            return;
+          }
+        } catch (err) {
+          console.warn('execCommand copy error:', err);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg, 'success'))
+            .catch(() => showToast('Không thể sao chép tự động trên trình duyệt này.', 'error'));
+        } else {
+          showToast('Trình duyệt không hỗ trợ sao chép tự động.', 'error');
+        }
+      }
+
+      function exportHistoryAsCsv() {
+        const sortedDates = Object.keys(allRecords).sort((a, b) => b.localeCompare(a));
+        if (sortedDates.length === 0) {
+          showToast('Chưa có dữ liệu để xuất Excel (.CSV).', 'info');
+          return;
+        }
+
+        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const headers = [
+          'Ngày', 'Cân nặng (kg)',
+          'Khuôn phân - Mức (1-7)', 'Khuôn phân - Số lần',
+          'Nước tiểu - Mức (1-6)', 'Nước tiểu - Số lần',
+          'Nhiệt độ trán Sáng (°C)', 'Nhiệt độ trán Chiều (°C)',
+          'Nhiệt độ chân Sáng (°C)', 'Nhiệt độ chân Chiều (°C)',
+          'Sáng (g)', 'Xế 1 (g)', 'Trưa (g)', 'Xế 2 (g)', 'Dặm (g)', 'Tối (g)',
+          'Tổng lượng ăn (g)', 'Chi tiết thực đơn',
+          'Ngủ ban ngày (giờ)', 'Ngủ ban đêm (giờ)', 'Tổng giờ ngủ (giờ)',
+          'Ghi chú',
+        ];
+
+        const rows = sortedDates.map((dateStr) => {
+          const e = allRecords[dateStr];
+          const food = calcFoodStats(e);
+          const sleep = calcSleepStats(e);
+          const mealDetails = MEAL_SLOTS.map((slot) => {
+            const list = (e.meals[slot.key] || [])
+              .filter((r) => r.name.trim() !== '' || toNum(r.grams) > 0)
+              .map((r) => `${r.name.trim() || 'Món'}:${formatCleanNumber(toNum(r.grams))}g`)
+              .join(', ');
+            return list ? `${slot.label}[${list}]` : '';
+          }).filter(Boolean).join(' | ');
+
+          return [
+            dateStr, e.weight || '',
+            e.stool.level || '', e.stool.count,
+            e.urine.level || '', e.urine.count,
+            e.tempForehead.morning || '', e.tempForehead.afternoon || '',
+            e.tempFoot.morning || '', e.tempFoot.afternoon || '',
+            formatCleanNumber(calcMealTotal(e, 'sang')),
+            formatCleanNumber(calcMealTotal(e, 'xe1')),
+            formatCleanNumber(calcMealTotal(e, 'trua')),
+            formatCleanNumber(calcMealTotal(e, 'xe2')),
+            formatCleanNumber(calcMealTotal(e, 'dam')),
+            formatCleanNumber(calcMealTotal(e, 'toi')),
+            formatCleanNumber(food.totalGrams),
+            mealDetails,
+            formatCleanNumber(sleep.day),
+            formatCleanNumber(sleep.night),
+            formatCleanNumber(sleep.total),
+            e.notes || '',
+          ].map(esc).join(',');
+        });
+
+        const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `theo-doi-tang-can-be-${getTodayStr()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã xuất tệp Excel (.CSV) thành công!', 'success');
+      }
+
+      /* ===================================================================
+       * 12. TOAST & MODAL HELPERS
+       * =================================================================== */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastMessage').textContent = message;
+
+        box.classList.remove('bg-slate-800', 'bg-emerald-600', 'bg-rose-600');
+        if (type === 'success') box.classList.add('bg-emerald-600');
+        else if (type === 'error') box.classList.add('bg-rose-600');
+        else box.classList.add('bg-slate-800');
+
+        container.classList.remove('hidden');
+        box.classList.remove('toast-animate');
+        void box.offsetWidth;
+        box.classList.add('toast-animate');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => container.classList.add('hidden'), 3000);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        }
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+
+      /* ===================================================================
+       * 13. GẮN SỰ KIỆN TƯƠNG TÁC (EVENT LISTENERS)
+       * =================================================================== */
+      function bindEvents() {
+        // --- CHUYỂN CHẾ ĐỘ SÁNG / TỐI (DARK MODE) ---
+        document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', toggleTheme);
+        });
+
+        // --- ĐĂNG NHẬP & CHẾ ĐỘ KHÁCH ---
+        document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+          const input = document.getElementById('loginPassword');
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          document.getElementById('eyeIconOpen').classList.toggle('hidden', show);
+          document.getElementById('eyeIconClosed').classList.toggle('hidden', !show);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const u = (document.getElementById('loginUsername').value || '').trim();
+          const p = document.getElementById('loginPassword').value || '';
+          const remember = document.getElementById('rememberMeCheckbox').checked;
+          const errBox = document.getElementById('loginErrorBox');
+
+          if (u === ADMIN_USER && p === ADMIN_PASS) {
+            errBox.classList.add('hidden');
+            try {
+              if (remember) {
+                localStorage.setItem(AUTH_STORAGE_KEY, 'admin');
+                sessionStorage.removeItem(AUTH_STORAGE_KEY);
+              } else {
+                sessionStorage.setItem(AUTH_STORAGE_KEY, 'admin');
+                localStorage.removeItem(AUTH_STORAGE_KEY);
+              }
+            } catch (err) {
+              console.warn(err);
+            }
+            await enterAppAs('admin');
+            showToast('Đăng nhập quản trị thành công!', 'success');
+          } else {
+            document.getElementById('loginErrorText').textContent = 'Tài khoản hoặc mật khẩu không chính xác.';
+            errBox.classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('enterGuestModeBtn').addEventListener('click', () => {
+          enterAppAs('guest');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', logoutToLoginScreen);
+
+        // --- ĐIỀU HƯỚNG TAB ---
+        document.querySelectorAll('[data-nav-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.navTab));
+        });
+        document.getElementById('goToDailyBtn').addEventListener('click', () => switchTab('daily'));
+
+        // --- ĐIỀU HƯỚNG NGÀY ---
+        document.getElementById('prevDayBtn').addEventListener('click', () => loadDateIntoForm(shiftDateStr(currentDate, -1)));
+        document.getElementById('nextDayBtn').addEventListener('click', () => loadDateIntoForm(shiftDateStr(currentDate, 1)));
+        document.getElementById('todayBtn').addEventListener('click', () => loadDateIntoForm(getTodayStr()));
+        document.getElementById('datePicker').addEventListener('change', (e) => {
+          if (e.target.value) loadDateIntoForm(e.target.value);
+        });
+
+        // --- NHẬP LIỆU CƠ BẢN ---
+        document.getElementById('weightInput').addEventListener('input', (e) => {
+          currentEntry.weight = e.target.value;
+          updateDailySummaryDisplays();
+        });
+        document.getElementById('dailyNotesInput').addEventListener('input', (e) => {
+          currentEntry.notes = e.target.value;
+        });
+
+        // --- KHUÔN PHÂN & NƯỚC TIỂU ---
+        document.getElementById('stoolLevelGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-stool-level]');
+          if (!btn) return;
+          const lvl = Number(btn.dataset.stoolLevel);
+          currentEntry.stool.level = currentEntry.stool.level === lvl ? null : lvl;
+          renderStoolSelector();
+        });
+
+        document.getElementById('urineLevelGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-urine-level]');
+          if (!btn) return;
+          const lvl = Number(btn.dataset.urineLevel);
+          currentEntry.urine.level = currentEntry.urine.level === lvl ? null : lvl;
+          renderUrineSelector();
+        });
+
+        document.querySelectorAll('[data-step-target]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.stepTarget;
+            const delta = parseInt(btn.dataset.stepDelta, 10);
+            const input = document.getElementById(targetId);
+            const nextVal = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+            input.value = nextVal;
+            if (targetId === 'stoolCountInput') currentEntry.stool.count = nextVal;
+            if (targetId === 'urineCountInput') currentEntry.urine.count = nextVal;
+          });
+        });
+
+        document.getElementById('stoolCountInput').addEventListener('input', (e) => {
+          currentEntry.stool.count = Math.max(0, parseInt(e.target.value, 10) || 0);
+        });
+        document.getElementById('urineCountInput').addEventListener('input', (e) => {
+          currentEntry.urine.count = Math.max(0, parseInt(e.target.value, 10) || 0);
+        });
+
+        // --- NHIỆT ĐỘ TRÁN & CHÂN ---
+        [
+          { id: 'tempForeheadMorning', group: 'tempForehead', field: 'morning' },
+          { id: 'tempForeheadAfternoon', group: 'tempForehead', field: 'afternoon' },
+          { id: 'tempFootMorning', group: 'tempFoot', field: 'morning' },
+          { id: 'tempFootAfternoon', group: 'tempFoot', field: 'afternoon' },
+        ].forEach((b) => {
+          document.getElementById(b.id).addEventListener('input', (e) => {
+            currentEntry[b.group][b.field] = e.target.value;
+            updateAllTempBadges();
+            updateDailySummaryDisplays();
+          });
+        });
+
+        // --- THỰC ĐƠN 6 BUỔI ---
+        const mealsContainer = document.getElementById('mealsContainer');
+        mealsContainer.addEventListener('input', (e) => {
+          const rowEl = e.target.closest('.meal-row');
+          if (!rowEl) return;
+          const mealKey = rowEl.dataset.meal;
+          const idx = Number(rowEl.dataset.idx);
+          const field = e.target.dataset.field;
+          if (currentEntry.meals[mealKey] && currentEntry.meals[mealKey][idx]) {
+            currentEntry.meals[mealKey][idx][field] = e.target.value;
+            updateDailySummaryDisplays();
+          }
+        });
+
+        mealsContainer.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const rowEl = e.target.closest('.meal-row');
+          if (!rowEl || e.target.dataset.field !== 'grams') return;
+          e.preventDefault();
+          const mealKey = rowEl.dataset.meal;
+          currentEntry.meals[mealKey].push({ name: '', grams: '' });
+          renderMealsSection();
+          updateDailySummaryDisplays();
+          const rows = document.querySelectorAll(`#mealRows-${mealKey} .meal-row`);
+          const lastInput = rows[rows.length - 1]?.querySelector('[data-field="name"]');
+          if (lastInput) lastInput.focus();
+        });
+
+        mealsContainer.addEventListener('click', (e) => {
+          const addBtn = e.target.closest('[data-add-row]');
+          if (addBtn) {
+            const mealKey = addBtn.dataset.addRow;
+            currentEntry.meals[mealKey].push({ name: '', grams: '' });
+            renderMealsSection();
+            updateDailySummaryDisplays();
+            const rows = document.querySelectorAll(`#mealRows-${mealKey} .meal-row`);
+            const lastInput = rows[rows.length - 1]?.querySelector('[data-field="name"]');
+            if (lastInput) lastInput.focus();
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-row]');
+          if (delBtn) {
+            const mealKey = delBtn.dataset.deleteRow;
+            const idx = Number(delBtn.dataset.rowIdx);
+            const list = currentEntry.meals[mealKey];
+            if (list.length <= 1) list[0] = { name: '', grams: '' };
+            else list.splice(idx, 1);
+            renderMealsSection();
+            updateDailySummaryDisplays();
+          }
+        });
+
+        // --- SỐ GIỜ NGỦ ---
+        document.getElementById('sleepDayInput').addEventListener('input', (e) => {
+          currentEntry.sleep.day = e.target.value;
+          updateDailySummaryDisplays();
+        });
+        document.getElementById('sleepNightInput').addEventListener('input', (e) => {
+          currentEntry.sleep.night = e.target.value;
+          updateDailySummaryDisplays();
+        });
+        document.querySelectorAll('[data-sleep-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.sleepStep;
+            const delta = parseFloat(btn.dataset.sleepDelta);
+            const input = document.getElementById(targetId);
+            const nextVal = Math.min(24, Math.max(0, Math.round((toNum(input.value) + delta) * 100) / 100));
+            input.value = nextVal === 0 ? '' : String(nextVal);
+            if (targetId === 'sleepDayInput') currentEntry.sleep.day = input.value;
+            if (targetId === 'sleepNightInput') currentEntry.sleep.night = input.value;
+            updateDailySummaryDisplays();
+          });
+        });
+
+        // --- LƯU DỮ LIỆU & SAO CHÉP BÁO CÁO NGÀY ---
+        document.getElementById('saveTopBtn').addEventListener('click', saveCurrentDayData);
+        document.getElementById('saveBottomBtn').addEventListener('click', saveCurrentDayData);
+        document.getElementById('copyDailyReportBtn').addEventListener('click', () => {
+          const text = buildReportTextFor(currentDate, currentEntry);
+          copyToClipboard(text, 'Đã sao chép báo cáo ngày! Bạn có thể dán ngay vào Zalo.');
+        });
+
+        // --- BIỂU ĐỒ: CHUYỂN KHOẢNG NGÀY 7 / 14 / 30 ---
+        document.querySelectorAll('.chart-range-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            chartRangeDays = Number(btn.dataset.chartDays);
+            document.querySelectorAll('.chart-range-btn').forEach((b) => {
+              const active = Number(b.dataset.chartDays) === chartRangeDays;
+              b.className = active
+                ? 'chart-range-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white text-[#0d9488] shadow-xs'
+                : 'chart-range-btn flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+            });
+            renderChartsTab();
+          });
+        });
+
+        // --- LỊCH SỬ: TÌM KIẾM, LỌC THÁNG, TẢI LẠI, XUẤT CSV, SỬA/COPY/XÓA ---
+        document.getElementById('historySearchInput').addEventListener('input', renderHistoryTab);
+        document.getElementById('historyMonthFilter').addEventListener('change', renderHistoryTab);
+        document.getElementById('clearHistoryFilterBtn').addEventListener('click', () => {
+          document.getElementById('historySearchInput').value = '';
+          document.getElementById('historyMonthFilter').value = '';
+          renderHistoryTab();
+        });
+        document.getElementById('reloadSupabaseBtn').addEventListener('click', async () => {
+          if (!supabaseClient) {
+            openSupabaseSettingsModal();
+            showToast('Hãy nhập cấu hình Supabase để tải dữ liệu trực tuyến.', 'info');
+            return;
+          }
+          const ok = await fetchAllFromSupabase(true);
+          if (ok) {
+            loadDateIntoForm(currentDate);
+            renderHistoryTab();
+          }
+        });
+        document.getElementById('exportCsvBtn').addEventListener('click', exportHistoryAsCsv);
+
+        const onHistoryActionClick = (e) => {
+          const editBtn = e.target.closest('[data-hist-edit]');
+          if (editBtn) {
+            loadDateIntoForm(editBtn.dataset.histEdit);
+            switchTab('daily');
+            return;
+          }
+          const copyBtn = e.target.closest('[data-hist-copy]');
+          if (copyBtn) {
+            const d = copyBtn.dataset.histCopy;
+            if (allRecords[d]) {
+              copyToClipboard(buildReportTextFor(d, allRecords[d]), `Đã sao chép báo cáo ngày ${formatShortDate(d)}!`);
+            }
+            return;
+          }
+          const delBtn = e.target.closest('[data-hist-delete]');
+          if (delBtn) {
+            pendingDeleteDate = delBtn.dataset.histDelete;
+            document.getElementById('confirmDeleteMessage').textContent =
+              `Bạn có chắc muốn xóa toàn bộ dữ liệu ngày ${formatVietnameseDate(pendingDeleteDate)}? Thao tác này sẽ xóa cả trên Supabase và không thể hoàn tác.`;
+            openModal('confirmDeleteModal');
+          }
+        };
+        document.getElementById('historyTableBody').addEventListener('click', onHistoryActionClick);
+        document.getElementById('historyCardsWrapper').addEventListener('click', onHistoryActionClick);
+
+        // --- MODAL XÁC NHẬN XÓA ---
+        document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+          pendingDeleteDate = null;
+          closeModal('confirmDeleteModal');
+        });
+        document.getElementById('confirmDeleteModal').addEventListener('click', (e) => {
+          if (e.target.id === 'confirmDeleteModal') {
+            pendingDeleteDate = null;
+            closeModal('confirmDeleteModal');
+          }
+        });
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+          const target = pendingDeleteDate;
+          pendingDeleteDate = null;
+          closeModal('confirmDeleteModal');
+          if (target) await deleteRecordByDate(target);
+        });
+
+        // --- MODAL CÀI ĐẶT SUPABASE ---
+        function openSupabaseSettingsModal() {
+          const cfg = getSupabaseConfig();
+          document.getElementById('supabaseUrlInput').value = cfg.url;
+          document.getElementById('supabaseKeyInput').value = cfg.key;
+          document.getElementById('supabaseSqlCode').textContent = SQL_SETUP_SCRIPT;
+          openModal('supabaseModal');
+        }
+
+        document.getElementById('openSupabaseModalBtn').addEventListener('click', openSupabaseSettingsModal);
+        document.getElementById('closeSupabaseModalBtn').addEventListener('click', () => closeModal('supabaseModal'));
+        document.getElementById('doneSupabaseModalBtn').addEventListener('click', () => closeModal('supabaseModal'));
+        document.getElementById('supabaseModal').addEventListener('click', (e) => {
+          if (e.target.id === 'supabaseModal') closeModal('supabaseModal');
+        });
+
+        document.getElementById('copySqlBtn').addEventListener('click', () => {
+          copyToClipboard(SQL_SETUP_SCRIPT, 'Đã sao chép mã SQL tạo bảng baby_logs!');
+        });
+
+        document.getElementById('saveAndTestSupabaseBtn').addEventListener('click', async () => {
+          const url = document.getElementById('supabaseUrlInput').value.trim();
+          const key = document.getElementById('supabaseKeyInput').value.trim();
+          saveSupabaseConfig(url, key);
+
+          if (!url || !key) {
+            supabaseClient = null;
+            setConnectionStatus('unconfigured');
+            showToast('Đã xóa cấu hình Supabase — chuyển về chế độ lưu cục bộ.', 'info');
+            return;
+          }
+
+          if (initSupabaseClient()) {
+            const ok = await fetchAllFromSupabase(true);
+            if (ok) {
+              loadDateIntoForm(currentDate);
+              if (currentTab === 'charts') renderChartsTab();
+              if (currentTab === 'history') renderHistoryTab();
+            }
+          }
+        });
+
+        document.getElementById('syncLocalToSupabaseBtn').addEventListener('click', syncLocalDataToSupabase);
+      }
+
+      /* ===================================================================
+       * 14. KHỞI CHẠY ỨNG DỤNG
+       * =================================================================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('supabaseSqlCode').textContent = SQL_SETUP_SCRIPT;
+        applyTheme(getSavedTheme(), false);
+        bindEvents();
+
+        // Nếu Admin đã chọn "Ghi nhớ đăng nhập" hoặc còn phiên làm việc -> vào thẳng ứng dụng
+        if (checkSavedAdminSession()) {
+          enterAppAs('admin');
+        } else {
+          initSupabaseClient(); // Chuẩn bị sẵn trạng thái kết nối nếu có hardcode URL/Key
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
