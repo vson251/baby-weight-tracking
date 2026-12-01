@@ -176,6 +176,7 @@
     }
     [data-theme="dark"] .bg-sky-50,
     [data-theme="dark"] .bg-sky-50\/40,
+    [data-theme="dark"] .bg-sky-50\/60,
     [data-theme="dark"] .bg-sky-100 {
       background-color: rgba(14, 165, 233, 0.18) !important;
     }
@@ -224,7 +225,9 @@
     [data-theme="dark"] .border-rose-400 {
       border-color: rgba(251, 113, 133, 0.4) !important;
     }
+    [data-theme="dark"] .border-sky-100,
     [data-theme="dark"] .border-sky-200,
+    [data-theme="dark"] .border-sky-200\/80,
     [data-theme="dark"] .border-sky-300 {
       border-color: rgba(56, 189, 248, 0.36) !important;
     }
@@ -286,6 +289,7 @@
       color: #fda4af !important;
     }
     [data-theme="dark"] .text-blue-700,
+    [data-theme="dark"] .text-sky-600,
     [data-theme="dark"] .text-sky-700,
     [data-theme="dark"] .text-sky-800,
     [data-theme="dark"] .text-sky-900,
@@ -339,6 +343,16 @@
     [data-theme="dark"] .hover\:bg-rose-100:hover,
     [data-theme="dark"] .hover\:bg-rose-50:hover {
       background-color: rgba(244, 63, 94, 0.28) !important;
+    }
+    [data-theme="dark"] .hover\:bg-sky-100:hover,
+    [data-theme="dark"] .hover\:bg-sky-200\/80:hover {
+      background-color: rgba(14, 165, 233, 0.28) !important;
+    }
+    [data-theme="dark"] .hover\:bg-amber-100:hover {
+      background-color: rgba(245, 158, 11, 0.28) !important;
+    }
+    [data-theme="dark"] .hover\:bg-indigo-100:hover {
+      background-color: rgba(99, 102, 241, 0.28) !important;
     }
     [data-theme="dark"] .hover\:text-slate-900:hover {
       color: #f8fafc !important;
@@ -702,8 +716,8 @@
             </div>
           </div>
 
-          <!-- 4 thẻ tổng hợp nhanh trong ngày -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+          <!-- 5 thẻ tổng hợp nhanh trong ngày -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 pt-1">
             <div class="rounded-2xl bg-[#f0fdfa] border border-teal-100 p-3 flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-white text-[#0d9488] flex items-center justify-center shadow-2xs shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h12"/><path d="M12 3v15"/><path d="m8 7 4-4 4 4"/></svg>
@@ -724,6 +738,16 @@
               </div>
             </div>
 
+            <div class="rounded-2xl bg-sky-50 border border-sky-100 p-3 flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white text-sky-600 flex items-center justify-center shadow-2xs shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[11px] font-medium text-sky-800/80">Nước uống</p>
+                <p id="quickWaterVal" class="text-base sm:text-lg font-extrabold text-sky-700 truncate">0 ml</p>
+              </div>
+            </div>
+
             <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-3 flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-white text-indigo-700 flex items-center justify-center shadow-2xs shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -734,7 +758,7 @@
               </div>
             </div>
 
-            <div class="rounded-2xl bg-rose-50 border border-rose-200/70 p-3 flex items-center gap-2.5">
+            <div class="col-span-2 md:col-span-1 rounded-2xl bg-rose-50 border border-rose-200/70 p-3 flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-white text-rose-600 flex items-center justify-center shadow-2xs shrink-0">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
               </div>
@@ -831,45 +855,100 @@
               </div>
             </div>
 
-            <!-- 1.2 Nước tiểu (6 mức + Số lần) -->
-            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3">
+            <!-- 1.2 Nước tiểu (Buổi sáng & Buổi chiều: 6 mức màu + Số lần) -->
+            <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h3 class="font-bold text-slate-800 text-sm sm:text-base">Nước tiểu</h3>
-                  <p class="text-[11px] text-slate-500">6 mức màu nước tiểu & số lần đi trong ngày</p>
+                  <p class="text-[11px] text-slate-500">6 mức màu & số lần đi buổi sáng và buổi chiều</p>
                 </div>
-                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
-                  <button
-                    type="button"
-                    data-step-target="urineCountInput"
-                    data-step-delta="-1"
-                    aria-label="Giảm số lần đi tiểu"
-                    class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center active:scale-95 transition"
-                  >−</button>
-                  <input
-                    id="urineCountInput"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    value="0"
-                    aria-label="Số lần đi tiểu"
-                    class="w-10 h-8 text-center font-bold text-sm text-slate-800 bg-transparent border-0 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    data-step-target="urineCountInput"
-                    data-step-delta="1"
-                    aria-label="Tăng số lần đi tiểu"
-                    class="w-8 h-8 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold flex items-center justify-center active:scale-95 transition"
-                  >+</button>
-                  <span class="text-[11px] font-semibold text-slate-500 pr-1.5">lần</span>
+                <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold shrink-0">
+                  Tổng: <span id="urineTotalCountVal">0</span> lần
+                </span>
+              </div>
+
+              <!-- Buổi sáng -->
+              <div class="rounded-xl border border-amber-200/80 bg-white p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span class="text-xs font-bold text-amber-800 uppercase tracking-wide">Buổi sáng</span>
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl p-0.5">
+                    <button
+                      type="button"
+                      data-step-target="urineMorningCountInput"
+                      data-step-delta="-1"
+                      aria-label="Giảm số lần đi tiểu buổi sáng"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center active:scale-95 transition"
+                    >−</button>
+                    <input
+                      id="urineMorningCountInput"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      value="0"
+                      aria-label="Số lần đi tiểu buổi sáng"
+                      class="w-9 h-7 text-center font-bold text-sm text-slate-800 bg-transparent border-0 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      data-step-target="urineMorningCountInput"
+                      data-step-delta="1"
+                      aria-label="Tăng số lần đi tiểu buổi sáng"
+                      class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold flex items-center justify-center active:scale-95 transition"
+                    >+</button>
+                    <span class="text-[11px] font-semibold text-slate-500 pr-1.5">lần</span>
+                  </div>
+                </div>
+
+                <div id="urineMorningLevelGroup" class="grid grid-cols-6 gap-1.5" role="group" aria-label="Chọn mức độ màu nước tiểu buổi sáng từ 1 đến 6"></div>
+                <div id="urineMorningDescBox" class="text-xs rounded-xl px-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-500 min-h-[34px] flex items-center">
+                  Chạm mức 1–6 theo màu nước tiểu buổi sáng
                 </div>
               </div>
 
-              <div id="urineLevelGroup" class="grid grid-cols-6 gap-1.5" role="group" aria-label="Chọn mức độ màu nước tiểu từ 1 đến 6"></div>
-              <div id="urineDescBox" class="text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center">
-                Chạm mức 1 đến 6 theo màu nước tiểu của bé
+              <!-- Buổi chiều -->
+              <div class="rounded-xl border border-indigo-200/80 bg-white p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+                    <span class="text-xs font-bold text-indigo-800 uppercase tracking-wide">Buổi chiều</span>
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl p-0.5">
+                    <button
+                      type="button"
+                      data-step-target="urineEveningCountInput"
+                      data-step-delta="-1"
+                      aria-label="Giảm số lần đi tiểu buổi chiều"
+                      class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center active:scale-95 transition"
+                    >−</button>
+                    <input
+                      id="urineEveningCountInput"
+                      type="number"
+                      min="0"
+                      step="1"
+                      inputmode="numeric"
+                      value="0"
+                      aria-label="Số lần đi tiểu buổi chiều"
+                      class="w-9 h-7 text-center font-bold text-sm text-slate-800 bg-transparent border-0 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      data-step-target="urineEveningCountInput"
+                      data-step-delta="1"
+                      aria-label="Tăng số lần đi tiểu buổi chiều"
+                      class="w-7 h-7 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center active:scale-95 transition"
+                    >+</button>
+                    <span class="text-[11px] font-semibold text-slate-500 pr-1.5">lần</span>
+                  </div>
+                </div>
+
+                <div id="urineEveningLevelGroup" class="grid grid-cols-6 gap-1.5" role="group" aria-label="Chọn mức độ màu nước tiểu buổi chiều từ 1 đến 6"></div>
+                <div id="urineEveningDescBox" class="text-xs rounded-xl px-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-500 min-h-[34px] flex items-center">
+                  Chạm mức 1–6 theo màu nước tiểu buổi chiều
+                </div>
               </div>
             </div>
 
@@ -974,7 +1053,7 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- MỤC CHÍNH 2: LƯỢNG ĂN THEO THỰC ĐƠN (6 BUỔI)                    -->
+        <!-- MỤC CHÍNH 2: LƯỢNG ĂN THEO THỰC ĐƠN (6 BUỔI) & NƯỚC UỐNG       -->
         <!-- =============================================================== -->
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="px-4 sm:px-5 py-4 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-white flex flex-wrap items-center justify-between gap-3">
@@ -982,15 +1061,66 @@
               <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-xs shrink-0">2</div>
               <div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-800">Lượng ăn theo thực đơn</h2>
-                <p class="text-xs text-slate-500">6 buổi chính — nhấn “Thêm món” để thêm nhiều món trong mỗi buổi</p>
+                <p class="text-xs text-slate-500">6 buổi chính (Dặm sau bữa tối) & tổng lượng nước uống cả ngày</p>
               </div>
             </div>
-            <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold">
-              Tổng cả ngày: <span id="sectionFoodGrandTotal">0 g</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="px-3.5 py-1.5 rounded-2xl bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold">
+                Tổng ăn: <span id="sectionFoodGrandTotal">0 g</span>
+              </div>
+              <div class="px-3.5 py-1.5 rounded-2xl bg-sky-100 text-sky-800 text-xs sm:text-sm font-extrabold">
+                Nước uống: <span id="sectionWaterTotal">0 ml</span>
+              </div>
             </div>
           </div>
 
           <div id="mealsContainer" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- Tổng lượng nước uống cả ngày (ml) -->
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5">
+            <div class="rounded-2xl border border-sky-200/80 bg-sky-50/60 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white border border-sky-200 text-sky-600 flex items-center justify-center shadow-2xs shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div>
+                  <label for="waterMlInput" class="block font-bold text-slate-800 text-sm sm:text-base">Tổng lượng nước uống cả ngày (ml)</label>
+                  <p class="text-[11px] text-slate-500">Ghi tổng lượng nước lọc, sữa, nước ép... bé uống trong ngày</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 sm:gap-2 w-full md:w-auto">
+                <button
+                  type="button"
+                  data-water-step="-50"
+                  class="h-11 px-2.5 sm:px-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition shrink-0"
+                >−50</button>
+                <div class="relative flex-1 md:w-36">
+                  <input
+                    id="waterMlInput"
+                    type="number"
+                    min="0"
+                    max="5000"
+                    step="10"
+                    inputmode="numeric"
+                    placeholder="VD: 800"
+                    class="w-full h-11 pl-3 pr-10 text-center rounded-xl bg-white border border-sky-200 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-100 text-base font-bold text-slate-800 focus:outline-none transition"
+                  />
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 pointer-events-none">ml</span>
+                </div>
+                <button
+                  type="button"
+                  data-water-step="50"
+                  class="h-11 px-2.5 sm:px-3 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-900 font-bold text-xs active:scale-95 transition shrink-0"
+                >+50</button>
+                <button
+                  type="button"
+                  data-water-step="100"
+                  class="h-11 px-2.5 sm:px-3 rounded-xl bg-sky-100 hover:bg-sky-200/80 text-sky-900 font-bold text-xs active:scale-95 transition shrink-0"
+                >+100</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- =============================================================== -->
@@ -1133,8 +1263,8 @@
           </div>
         </div>
 
-        <!-- 4 thẻ thống kê tóm tắt kỳ -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- 5 thẻ thống kê tóm tắt kỳ -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
             <p class="text-xs font-medium text-slate-500">Cân nặng mới nhất</p>
             <p id="kpiWeightLatest" class="text-xl font-extrabold text-[#0d9488]">—</p>
@@ -1146,18 +1276,23 @@
             <p id="kpiFoodDays" class="text-[11px] font-medium text-slate-400">0 ngày có ghi nhận</p>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+            <p class="text-xs font-medium text-slate-500">Nước uống TB / ngày</p>
+            <p id="kpiWaterAvg" class="text-xl font-extrabold text-sky-600">—</p>
+            <p id="kpiWaterDays" class="text-[11px] font-medium text-slate-400">0 ngày có ghi nhận</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
             <p class="text-xs font-medium text-slate-500">Ngủ trung bình / ngày</p>
             <p id="kpiSleepAvg" class="text-xl font-extrabold text-indigo-700">—</p>
             <p id="kpiSleepDays" class="text-[11px] font-medium text-slate-400">0 ngày có ghi nhận</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
+          <div class="col-span-2 md:col-span-1 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-1">
             <p class="text-xs font-medium text-slate-500">Nhiệt trán cao nhất</p>
             <p id="kpiMaxTemp" class="text-xl font-extrabold text-rose-600">—</p>
             <p id="kpiMaxTempNote" class="text-[11px] font-medium text-slate-400">Trong kỳ đang xem</p>
           </div>
         </div>
 
-        <!-- Lưới 4 biểu đồ (2 cột Desktop, 1 cột Mobile) -->
+        <!-- Lưới biểu đồ (2 cột Desktop, 1 cột Mobile) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
 
           <!-- Biểu đồ 1: Cân nặng (kg) -->
@@ -1222,6 +1357,58 @@
             </div>
             <div class="relative w-full h-64 sm:h-72">
               <canvas id="foodSleepChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 5: Khuôn phân (Mức Bristol 1-7 & Số lần đi) -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">5. Khuôn phân (Bristol 1–7 & Số lần)</h3>
+                <p class="text-[11px] text-slate-500">Mức khuôn phân (vùng xanh 3–5 tốt) kết hợp cột số lần đi</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-teal-700"><span class="w-2.5 h-2.5 rounded-full bg-[#0d9488]"></span>Mức (1–7)</span>
+                <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded bg-amber-400/70"></span>Số lần</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="stoolChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 6: Nước tiểu (Màu Sáng/Chiều & Tổng số lần) -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">6. Nước tiểu (Sáng/Chiều & Số lần)</h3>
+                <p class="text-[11px] text-slate-500">Màu nước tiểu Sáng vs Chiều (1–6, đứt ngang mức 4) & tổng lần đi</p>
+              </div>
+              <div class="flex items-center gap-2 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Sáng</span>
+                <span class="inline-flex items-center gap-1 text-indigo-700"><span class="w-2.5 h-2.5 rounded-full bg-[#6366f1]"></span>Chiều</span>
+                <span class="inline-flex items-center gap-1 text-sky-700"><span class="w-2.5 h-2.5 rounded bg-sky-400/60"></span>Tổng lần</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="urineChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 7: Tổng lượng nước uống cả ngày (ml) -->
+          <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-800">7. Tổng lượng nước uống cả ngày (ml)</h3>
+                <p class="text-[11px] text-slate-500">Lượng nước bé uống mỗi ngày (ml) kèm đường đứt trung bình trong kỳ</p>
+              </div>
+              <div class="flex items-center gap-2.5 text-[11px] font-semibold">
+                <span class="inline-flex items-center gap-1 text-sky-700"><span class="w-2.5 h-2.5 rounded bg-sky-400"></span>Nước uống (ml)</span>
+                <span class="inline-flex items-center gap-1 text-teal-700"><span class="w-3 h-0.5 border-t-2 border-dashed border-[#0d9488]"></span>Trung bình kỳ</span>
+              </div>
+            </div>
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="waterChartCanvas"></canvas>
             </div>
           </div>
 
@@ -1307,6 +1494,7 @@
                   <th class="py-3.5 px-3">Nhiệt trán (S/C)</th>
                   <th class="py-3.5 px-3">Nhiệt chân (S/C)</th>
                   <th class="py-3.5 px-3">Tổng ăn</th>
+                  <th class="py-3.5 px-3">Nước uống</th>
                   <th class="py-3.5 px-3">Tổng ngủ</th>
                   <th class="py-3.5 px-4 text-right">Thao tác</th>
                 </tr>
@@ -1572,14 +1760,14 @@ NOTIFY pgrst, 'reload schema';`;
         { level: 6, label: 'Vàng cam / sẫm đặc', color: '#ea580c', border: '#9a3412', note: 'Cần theo dõi kỹ' },
       ];
 
-      // 6 buổi ăn chính
+      // 6 buổi ăn chính (Dặm sau bữa Tối)
       const MEAL_SLOTS = [
         { key: 'sang', label: 'Sáng', dot: 'bg-amber-400', badge: 'bg-amber-100 text-amber-800' },
         { key: 'xe1',  label: 'Xế 1', dot: 'bg-sky-400', badge: 'bg-sky-100 text-sky-800' },
         { key: 'trua', label: 'Trưa', dot: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800' },
         { key: 'xe2',  label: 'Xế 2', dot: 'bg-teal-500', badge: 'bg-teal-100 text-teal-800' },
-        { key: 'dam',  label: 'Dặm',  dot: 'bg-purple-500', badge: 'bg-purple-100 text-purple-800' },
         { key: 'toi',  label: 'Tối',  dot: 'bg-indigo-500', badge: 'bg-indigo-100 text-indigo-800' },
+        { key: 'dam',  label: 'Dặm',  dot: 'bg-purple-500', badge: 'bg-purple-100 text-purple-800' },
       ];
 
       /* ===================================================================
@@ -1598,12 +1786,15 @@ NOTIFY pgrst, 'reload schema';`;
       let isSaving = false;
       let pendingDeleteDate = null;
 
-      // Lưu 4 thể hiện Chart.js để hủy và vẽ lại mượt mà
+      // Lưu các thể hiện Chart.js để hủy và vẽ lại mượt mà
       const chartInstances = {
         weight: null,
         forehead: null,
         foot: null,
         foodSleep: null,
+        stool: null,
+        urine: null,
+        water: null,
       };
 
       let toastTimer = null;
@@ -1685,10 +1876,14 @@ NOTIFY pgrst, 'reload schema';`;
         return {
           weight: '',
           stool: { level: null, count: 0 },
-          urine: { level: null, count: 0 },
+          urine: {
+            morning: { level: null, count: 0 },
+            evening: { level: null, count: 0 },
+          },
           tempForehead: { morning: '', afternoon: '' },
           tempFoot: { morning: '', afternoon: '' },
           meals,
+          waterMl: '',
           sleep: { day: '', night: '' },
           notes: '',
           updatedAt: null,
@@ -1709,8 +1904,24 @@ NOTIFY pgrst, 'reload schema';`;
           base.stool.count = Math.max(0, parseInt(obj.stool.count, 10) || 0);
         }
         if (obj.urine && typeof obj.urine === 'object') {
-          base.urine.level = obj.urine.level >= 1 && obj.urine.level <= 6 ? Number(obj.urine.level) : null;
-          base.urine.count = Math.max(0, parseInt(obj.urine.count, 10) || 0);
+          const hasSplit = (obj.urine.morning && typeof obj.urine.morning === 'object')
+            || (obj.urine.evening && typeof obj.urine.evening === 'object');
+          if (hasSplit) {
+            if (obj.urine.morning && typeof obj.urine.morning === 'object') {
+              base.urine.morning.level = obj.urine.morning.level >= 1 && obj.urine.morning.level <= 6
+                ? Number(obj.urine.morning.level) : null;
+              base.urine.morning.count = Math.max(0, parseInt(obj.urine.morning.count, 10) || 0);
+            }
+            if (obj.urine.evening && typeof obj.urine.evening === 'object') {
+              base.urine.evening.level = obj.urine.evening.level >= 1 && obj.urine.evening.level <= 6
+                ? Number(obj.urine.evening.level) : null;
+              base.urine.evening.count = Math.max(0, parseInt(obj.urine.evening.count, 10) || 0);
+            }
+          } else {
+            // Tương thích ngược với dữ liệu cũ chưa tách Buổi sáng / Buổi chiều
+            base.urine.morning.level = obj.urine.level >= 1 && obj.urine.level <= 6 ? Number(obj.urine.level) : null;
+            base.urine.morning.count = Math.max(0, parseInt(obj.urine.count, 10) || 0);
+          }
         }
         if (obj.tempForehead && typeof obj.tempForehead === 'object') {
           base.tempForehead.morning = obj.tempForehead.morning !== undefined && obj.tempForehead.morning !== null ? String(obj.tempForehead.morning) : '';
@@ -1730,6 +1941,7 @@ NOTIFY pgrst, 'reload schema';`;
             base.meals[slot.key] = cleaned.length > 0 ? cleaned : [{ name: '', grams: '' }];
           });
         }
+        base.waterMl = obj.waterMl !== undefined && obj.waterMl !== null ? String(obj.waterMl) : '';
         if (obj.sleep && typeof obj.sleep === 'object') {
           base.sleep.day = obj.sleep.day !== undefined && obj.sleep.day !== null ? String(obj.sleep.day) : '';
           base.sleep.night = obj.sleep.night !== undefined && obj.sleep.night !== null ? String(obj.sleep.night) : '';
@@ -1749,10 +1961,14 @@ NOTIFY pgrst, 'reload schema';`;
 
         const payloadData = {
           stool: { level: entry.stool.level, count: entry.stool.count },
-          urine: { level: entry.urine.level, count: entry.urine.count },
+          urine: {
+            morning: { level: entry.urine.morning.level, count: entry.urine.morning.count },
+            evening: { level: entry.urine.evening.level, count: entry.urine.evening.count },
+          },
           tempForehead: { morning: entry.tempForehead.morning, afternoon: entry.tempForehead.afternoon },
           tempFoot: { morning: entry.tempFoot.morning, afternoon: entry.tempFoot.afternoon },
           meals: cleanMeals,
+          waterMl: entry.waterMl || '',
           sleep: { day: entry.sleep.day, night: entry.sleep.night },
           notes: entry.notes || '',
         };
@@ -1781,8 +1997,10 @@ NOTIFY pgrst, 'reload schema';`;
         if (inc.stool.level !== null) base.stool.level = inc.stool.level;
         if (inc.stool.count > 0) base.stool.count = (base.stool.count || 0) + inc.stool.count;
 
-        if (inc.urine.level !== null) base.urine.level = inc.urine.level;
-        if (inc.urine.count > 0) base.urine.count = (base.urine.count || 0) + inc.urine.count;
+        if (inc.urine.morning.level !== null) base.urine.morning.level = inc.urine.morning.level;
+        if (inc.urine.morning.count > 0) base.urine.morning.count = (base.urine.morning.count || 0) + inc.urine.morning.count;
+        if (inc.urine.evening.level !== null) base.urine.evening.level = inc.urine.evening.level;
+        if (inc.urine.evening.count > 0) base.urine.evening.count = (base.urine.evening.count || 0) + inc.urine.evening.count;
 
         if (inc.tempForehead.morning !== '') base.tempForehead.morning = inc.tempForehead.morning;
         if (inc.tempForehead.afternoon !== '') base.tempForehead.afternoon = inc.tempForehead.afternoon;
@@ -1796,6 +2014,8 @@ NOTIFY pgrst, 'reload schema';`;
           const combined = [...oldItems, ...newItems];
           base.meals[slot.key] = combined.length > 0 ? combined : [{ name: '', grams: '' }];
         });
+
+        if (inc.waterMl !== '') base.waterMl = inc.waterMl;
 
         if (inc.sleep.day !== '') base.sleep.day = inc.sleep.day;
         if (inc.sleep.night !== '') base.sleep.night = inc.sleep.night;
@@ -1813,15 +2033,25 @@ NOTIFY pgrst, 'reload schema';`;
         if (!entry) return false;
         if (entry.weight !== '') return true;
         if (entry.stool.level !== null || entry.stool.count > 0) return true;
-        if (entry.urine.level !== null || entry.urine.count > 0) return true;
+        if (
+          entry.urine.morning.level !== null || entry.urine.morning.count > 0
+          || entry.urine.evening.level !== null || entry.urine.evening.count > 0
+        ) return true;
         if (entry.tempForehead.morning !== '' || entry.tempForehead.afternoon !== '') return true;
         if (entry.tempFoot.morning !== '' || entry.tempFoot.afternoon !== '') return true;
+        if (entry.waterMl !== '') return true;
         if (entry.sleep.day !== '' || entry.sleep.night !== '') return true;
         if (entry.notes.trim() !== '') return true;
         for (const slot of MEAL_SLOTS) {
           if ((entry.meals[slot.key] || []).some((r) => r.name.trim() !== '' || r.grams !== '')) return true;
         }
         return false;
+      }
+
+      function calcUrineTotalCount(entry) {
+        const m = Math.max(0, parseInt(entry?.urine?.morning?.count, 10) || 0);
+        const ev = Math.max(0, parseInt(entry?.urine?.evening?.count, 10) || 0);
+        return m + ev;
       }
 
       function calcMealTotal(entry, mealKey) {
@@ -2380,9 +2610,11 @@ NOTIFY pgrst, 'reload schema';`;
         document.getElementById('dailyNotesInput').value = currentEntry.notes;
 
         document.getElementById('stoolCountInput').value = currentEntry.stool.count;
-        document.getElementById('urineCountInput').value = currentEntry.urine.count;
+        document.getElementById('urineMorningCountInput').value = currentEntry.urine.morning.count;
+        document.getElementById('urineEveningCountInput').value = currentEntry.urine.evening.count;
         renderStoolSelector();
-        renderUrineSelector();
+        renderUrineSelector('morning');
+        renderUrineSelector('evening');
 
         document.getElementById('tempForeheadMorning').value = currentEntry.tempForehead.morning;
         document.getElementById('tempForeheadAfternoon').value = currentEntry.tempForehead.afternoon;
@@ -2391,6 +2623,7 @@ NOTIFY pgrst, 'reload schema';`;
         updateAllTempBadges();
 
         renderMealsSection();
+        document.getElementById('waterMlInput').value = currentEntry.waterMl;
 
         document.getElementById('sleepDayInput').value = currentEntry.sleep.day;
         document.getElementById('sleepNightInput').value = currentEntry.sleep.night;
@@ -2441,24 +2674,32 @@ NOTIFY pgrst, 'reload schema';`;
         }
       }
 
-      function renderUrineSelector() {
-        const group = document.getElementById('urineLevelGroup');
-        const descBox = document.getElementById('urineDescBox');
-        const selected = currentEntry.urine.level;
+      function renderUrineSelector(period) {
+        const isMorning = period === 'morning';
+        const groupId = isMorning ? 'urineMorningLevelGroup' : 'urineEveningLevelGroup';
+        const descId = isMorning ? 'urineMorningDescBox' : 'urineEveningDescBox';
+        const group = document.getElementById(groupId);
+        const descBox = document.getElementById(descId);
+        const selected = currentEntry.urine[period].level;
+
+        const activeBtnCls = isMorning
+          ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-200 shadow-xs scale-[1.04]'
+          : 'bg-indigo-50 border-indigo-500 ring-2 ring-indigo-200 shadow-xs scale-[1.04]';
+        const idleBtnCls = isMorning
+          ? 'bg-white border-slate-200 hover:border-amber-300'
+          : 'bg-white border-slate-200 hover:border-indigo-300';
 
         group.innerHTML = URINE_LEVELS.map((item) => {
           const isActive = selected === item.level;
-          const cls = isActive
-            ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-200 shadow-xs scale-[1.04]'
-            : 'bg-white border-slate-200 hover:border-amber-300';
           return `
             <button
               type="button"
+              data-urine-period="${period}"
               data-urine-level="${item.level}"
               aria-pressed="${isActive}"
-              class="h-12 rounded-xl border transition flex flex-col items-center justify-center gap-1 ${cls}"
+              class="h-11 rounded-xl border transition flex flex-col items-center justify-center gap-1 ${isActive ? activeBtnCls : idleBtnCls}"
             >
-              <span class="w-4 h-4 rounded-full border shrink-0" style="background-color:${item.color}; border-color:${item.border}"></span>
+              <span class="w-3.5 h-3.5 rounded-full border shrink-0" style="background-color:${item.color}; border-color:${item.border}"></span>
               <span class="text-xs font-bold text-slate-700 leading-none">${item.level}</span>
             </button>
           `;
@@ -2466,17 +2707,21 @@ NOTIFY pgrst, 'reload schema';`;
 
         if (selected) {
           const info = URINE_LEVELS.find((x) => x.level === selected);
-          descBox.className = 'text-xs rounded-xl px-3 py-2 bg-amber-50/70 border border-amber-200 text-slate-800 min-h-[40px] flex items-center justify-between gap-2 font-medium';
+          descBox.className = isMorning
+            ? 'text-xs rounded-xl px-3 py-1.5 bg-amber-50/70 border border-amber-200 text-slate-800 min-h-[34px] flex items-center justify-between gap-2 font-medium'
+            : 'text-xs rounded-xl px-3 py-1.5 bg-indigo-50/80 border border-indigo-200 text-slate-800 min-h-[34px] flex items-center justify-between gap-2 font-medium';
           descBox.innerHTML = `
-            <span class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-full border shrink-0" style="background-color:${info.color}; border-color:${info.border}"></span>
-              <span><strong>Mức ${info.level}:</strong> ${info.label}</span>
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full border shrink-0" style="background-color:${info.color}; border-color:${info.border}"></span>
+              <span class="truncate"><strong>Mức ${info.level}:</strong> ${info.label}</span>
             </span>
-            <span class="text-[11px] font-bold text-amber-800 shrink-0">${info.note}</span>
+            <span class="text-[11px] font-bold ${isMorning ? 'text-amber-800' : 'text-indigo-800'} shrink-0">${info.note}</span>
           `;
         } else {
-          descBox.className = 'text-xs rounded-xl px-3 py-2 bg-white border border-slate-200 text-slate-500 min-h-[40px] flex items-center';
-          descBox.textContent = 'Chạm mức 1 đến 6 theo màu nước tiểu của bé';
+          descBox.className = 'text-xs rounded-xl px-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-500 min-h-[34px] flex items-center';
+          descBox.textContent = isMorning
+            ? 'Chạm mức 1–6 theo màu nước tiểu buổi sáng'
+            : 'Chạm mức 1–6 theo màu nước tiểu buổi chiều';
         }
       }
 
@@ -2615,6 +2860,10 @@ NOTIFY pgrst, 'reload schema';`;
         const w = toNullableNum(currentEntry.weight);
         document.getElementById('quickWeightVal').textContent = w !== null ? `${formatCleanNumber(w)} kg` : '—';
 
+        // Tổng số lần đi tiểu (Sáng + Chiều)
+        const urineTotalEl = document.getElementById('urineTotalCountVal');
+        if (urineTotalEl) urineTotalEl.textContent = String(calcUrineTotalCount(currentEntry));
+
         // Tổng ăn từng buổi & cả ngày
         MEAL_SLOTS.forEach((slot) => {
           const el = document.getElementById(`mealSubtotal-${slot.key}`);
@@ -2623,6 +2872,13 @@ NOTIFY pgrst, 'reload schema';`;
         const food = calcFoodStats(currentEntry);
         document.getElementById('quickFoodVal').textContent = `${formatCleanNumber(food.totalGrams)} g`;
         document.getElementById('sectionFoodGrandTotal').textContent = `${formatCleanNumber(food.totalGrams)} g`;
+
+        // Tổng lượng nước uống cả ngày (ml)
+        const waterVal = Math.max(0, toNum(currentEntry.waterMl));
+        const quickWaterEl = document.getElementById('quickWaterVal');
+        const sectionWaterEl = document.getElementById('sectionWaterTotal');
+        if (quickWaterEl) quickWaterEl.textContent = `${formatCleanNumber(waterVal)} ml`;
+        if (sectionWaterEl) sectionWaterEl.textContent = `${formatCleanNumber(waterVal)} ml`;
 
         // Tổng ngủ & tỷ lệ
         const sleep = calcSleepStats(currentEntry);
@@ -2760,6 +3016,107 @@ NOTIFY pgrst, 'reload schema';`;
         },
       };
 
+      /** Plugin Chart.js vẽ vùng xanh chuẩn tốt (Mức 3–5) trên biểu đồ Khuôn phân */
+      const stoolHealthyBandPlugin = {
+        id: 'stoolHealthyBand',
+        beforeDatasetsDraw(chart) {
+          const yScale = chart.scales && chart.scales.yStoolLevel;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const dark = isDarkMode();
+          const yTop = yScale.getPixelForValue(5);
+          const yBottom = yScale.getPixelForValue(3);
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.fillStyle = dark ? 'rgba(52, 211, 153, 0.12)' : 'rgba(16, 185, 129, 0.09)';
+          ctx.fillRect(area.left, yTop, area.right - area.left, yBottom - yTop);
+
+          // Nhãn góc phải vùng chuẩn
+          ctx.font = '600 10px "Be Vietnam Pro", sans-serif';
+          const label = 'Vùng tốt (M3–M5)';
+          const tw = ctx.measureText(label).width;
+          ctx.fillStyle = dark ? 'rgba(52, 211, 153, 0.85)' : 'rgba(5, 150, 105, 0.85)';
+          ctx.fillText(label, area.right - tw - 8, yTop + 12);
+          ctx.restore();
+        },
+      };
+
+      /** Plugin Chart.js vẽ đường đứt cảnh báo mức 4 (Cần thêm nước) trên biểu đồ Nước tiểu */
+      const urineHydrationLinePlugin = {
+        id: 'urineHydrationLine',
+        afterDatasetsDraw(chart) {
+          const yScale = chart.scales && chart.scales.yUrineLevel;
+          const area = chart.chartArea;
+          if (!yScale || !area) return;
+
+          const warnLevel = 4;
+          if (warnLevel < yScale.min || warnLevel > yScale.max) return;
+
+          const dark = isDarkMode();
+          const yPixel = yScale.getPixelForValue(warnLevel);
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = dark ? '#fbbf24' : '#d97706';
+          ctx.moveTo(area.left, yPixel);
+          ctx.lineTo(area.right, yPixel);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.font = '600 10px "Be Vietnam Pro", sans-serif';
+          const label = 'Mức 4 (Cần thêm nước)';
+          const textWidth = ctx.measureText(label).width;
+          const boxX = area.right - textWidth - 10;
+          const boxY = yPixel - 18;
+          ctx.fillStyle = dark ? 'rgba(120, 53, 15, 0.92)' : 'rgba(254, 243, 199, 0.94)';
+          ctx.fillRect(boxX - 4, boxY - 2, textWidth + 8, 15);
+          ctx.fillStyle = dark ? '#fde68a' : '#b45309';
+          ctx.fillText(label, boxX, boxY + 9);
+          ctx.restore();
+        },
+      };
+
+      /** Plugin Chart.js vẽ đường đứt trung bình kỳ trên biểu đồ Tổng lượng nước uống */
+      function createWaterAvgLinePlugin(avgVal) {
+        return {
+          id: 'waterAvgLine',
+          afterDatasetsDraw(chart) {
+            if (!avgVal || avgVal <= 0) return;
+            const yScale = chart.scales && chart.scales.y;
+            const area = chart.chartArea;
+            if (!yScale || !area) return;
+            if (avgVal < yScale.min || avgVal > yScale.max) return;
+
+            const dark = isDarkMode();
+            const yPixel = yScale.getPixelForValue(avgVal);
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 4]);
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = dark ? '#2dd4bf' : '#0d9488';
+            ctx.moveTo(area.left, yPixel);
+            ctx.lineTo(area.right, yPixel);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.font = '600 10px "Be Vietnam Pro", sans-serif';
+            const label = `TB: ${Math.round(avgVal)} ml`;
+            const textWidth = ctx.measureText(label).width;
+            const boxX = area.right - textWidth - 10;
+            const boxY = Math.max(area.top + 4, yPixel - 18);
+            ctx.fillStyle = dark ? 'rgba(17, 94, 89, 0.92)' : 'rgba(240, 253, 250, 0.95)';
+            ctx.fillRect(boxX - 5, boxY - 2, textWidth + 10, 15);
+            ctx.fillStyle = dark ? '#5eead4' : '#0f766e';
+            ctx.fillText(label, boxX, boxY + 9);
+            ctx.restore();
+          },
+        };
+      }
+
       function destroyAllCharts() {
         Object.keys(chartInstances).forEach((k) => {
           if (chartInstances[k]) {
@@ -2801,6 +3158,14 @@ NOTIFY pgrst, 'reload schema';`;
         const footAfternoon = [];
         const foodTotals = [];
         const sleepTotals = [];
+        const stoolLevels = [];
+        const stoolCounts = [];
+        const urineMorningLevels = [];
+        const urineEveningLevels = [];
+        const urineMorningCounts = [];
+        const urineEveningCounts = [];
+        const urineTotalCounts = [];
+        const waterTotals = [];
 
         dateList.forEach((d) => {
           const rec = allRecords[d];
@@ -2812,6 +3177,14 @@ NOTIFY pgrst, 'reload schema';`;
             footAfternoon.push(null);
             foodTotals.push(0);
             sleepTotals.push(null);
+            stoolLevels.push(null);
+            stoolCounts.push(0);
+            urineMorningLevels.push(null);
+            urineEveningLevels.push(null);
+            urineMorningCounts.push(0);
+            urineEveningCounts.push(0);
+            urineTotalCounts.push(0);
+            waterTotals.push(0);
             return;
           }
           weights.push(toNullableNum(rec.weight));
@@ -2824,10 +3197,23 @@ NOTIFY pgrst, 'reload schema';`;
           foodTotals.push(f);
           const s = calcSleepStats(rec).total;
           sleepTotals.push(s > 0 ? s : null);
+
+          stoolLevels.push(rec.stool.level || null);
+          stoolCounts.push(rec.stool.count || 0);
+
+          urineMorningLevels.push(rec.urine.morning.level || null);
+          urineEveningLevels.push(rec.urine.evening.level || null);
+          const uMC = rec.urine.morning.count || 0;
+          const uEC = rec.urine.evening.count || 0;
+          urineMorningCounts.push(uMC);
+          urineEveningCounts.push(uEC);
+          urineTotalCounts.push(uMC + uEC);
+
+          waterTotals.push(Math.max(0, toNum(rec.waterMl)));
         });
 
-        // Cập nhật 4 thẻ KPI thống kê
-        updateChartsKpis(weights, foodTotals, sleepTotals, foreheadMorning, foreheadAfternoon);
+        // Cập nhật 5 thẻ KPI thống kê
+        updateChartsKpis(weights, foodTotals, waterTotals, sleepTotals, foreheadMorning, foreheadAfternoon);
 
         // Hủy biểu đồ cũ trước khi vẽ mới
         destroyAllCharts();
@@ -3131,9 +3517,288 @@ NOTIFY pgrst, 'reload schema';`;
             },
           },
         });
+
+        // 5. BIỂU ĐỒ KHUÔN PHÂN (MỨC BRISTOL 1–7 & SỐ LẦN ĐI)
+        const stoolPointColors = stoolLevels.map((lvl) => {
+          if (lvl === 4) return '#10b981';
+          if (lvl === 3 || lvl === 5) return '#0ea5e9';
+          if (lvl === 2 || lvl === 6) return '#f59e0b';
+          if (lvl === 1 || lvl === 7) return '#ef4444';
+          return weightLineColor;
+        });
+        const maxStoolCount = Math.max(3, ...stoolCounts);
+
+        chartInstances.stool = new Chart(document.getElementById('stoolChartCanvas'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Số lần đi',
+                data: stoolCounts,
+                backgroundColor: dark ? 'rgba(251, 191, 36, 0.34)' : 'rgba(245, 158, 11, 0.32)',
+                borderColor: dark ? '#fbbf24' : '#f59e0b',
+                borderWidth: 1.4,
+                borderRadius: 6,
+                yAxisID: 'yStoolCount',
+                order: 2,
+              },
+              {
+                type: 'line',
+                label: 'Mức khuôn phân',
+                data: stoolLevels,
+                borderColor: weightLineColor,
+                backgroundColor: weightLineColor,
+                borderWidth: 2.5,
+                pointBackgroundColor: stoolPointColors,
+                pointBorderColor: pointInnerBg,
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                tension: 0.25,
+                spanGaps: true,
+                yAxisID: 'yStoolLevel',
+                order: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => {
+                    if (ctx.dataset.yAxisID === 'yStoolLevel') {
+                      const lvl = ctx.parsed.y;
+                      if (lvl === null) return 'Khuôn phân: Chưa ghi';
+                      const info = STOOL_LEVELS.find((x) => x.level === lvl);
+                      return info ? `Mức ${info.level}: ${info.label} (${info.note})` : `Mức ${lvl}`;
+                    }
+                    return `Số lần đi: ${Math.round(Number(ctx.parsed.y || 0))} lần`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              yStoolLevel: {
+                type: 'linear',
+                position: 'left',
+                min: 1,
+                max: 7,
+                grid: { color: gridColor },
+                ticks: {
+                  stepSize: 1,
+                  font: baseFont,
+                  color: weightLineColor,
+                  callback: (v) => `M${v}`,
+                },
+              },
+              yStoolCount: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                suggestedMax: maxStoolCount + 1,
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  stepSize: 1,
+                  font: baseFont,
+                  color: dark ? '#fbbf24' : '#d97706',
+                  callback: (v) => `${Math.round(Number(v))}l`,
+                },
+              },
+            },
+          },
+          plugins: [stoolHealthyBandPlugin],
+        });
+
+        // 6. BIỂU ĐỒ NƯỚC TIỂU (MÀU BUỔI SÁNG / BUỔI CHIỂU & TỔNG SỐ LẦN)
+        const maxUrineCount = Math.max(6, ...urineTotalCounts);
+        const urineMorningColor = dark ? '#fbbf24' : '#f59e0b';
+        const urineEveningColor = dark ? '#818cf8' : '#6366f1';
+
+        chartInstances.urine = new Chart(document.getElementById('urineChartCanvas'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Tổng số lần đi tiểu',
+                data: urineTotalCounts,
+                backgroundColor: dark ? 'rgba(56, 189, 248, 0.28)' : 'rgba(14, 165, 233, 0.25)',
+                borderColor: dark ? '#38bdf8' : '#0ea5e9',
+                borderWidth: 1.4,
+                borderRadius: 6,
+                yAxisID: 'yUrineCount',
+                order: 3,
+              },
+              {
+                type: 'line',
+                label: 'Màu Buổi sáng',
+                data: urineMorningLevels,
+                borderColor: urineMorningColor,
+                backgroundColor: urineMorningColor,
+                borderWidth: 2.5,
+                pointBackgroundColor: pointInnerBg,
+                pointBorderColor: urineMorningColor,
+                pointBorderWidth: 2.3,
+                pointRadius: 4.5,
+                pointHoverRadius: 6.5,
+                tension: 0.25,
+                spanGaps: true,
+                yAxisID: 'yUrineLevel',
+                order: 1,
+              },
+              {
+                type: 'line',
+                label: 'Màu Buổi chiều',
+                data: urineEveningLevels,
+                borderColor: urineEveningColor,
+                backgroundColor: urineEveningColor,
+                borderWidth: 2.5,
+                pointBackgroundColor: urineEveningColor,
+                pointBorderColor: pointInnerBg,
+                pointBorderWidth: 1.8,
+                pointRadius: 4.5,
+                pointHoverRadius: 6.5,
+                tension: 0.25,
+                spanGaps: true,
+                yAxisID: 'yUrineLevel',
+                order: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => {
+                    const idx = ctx.dataIndex;
+                    if (ctx.dataset.yAxisID === 'yUrineLevel') {
+                      const lvl = ctx.parsed.y;
+                      const prefix = ctx.dataset.label === 'Màu Buổi sáng' ? 'Sáng' : 'Chiều';
+                      if (lvl === null) return `${prefix}: Chưa ghi màu`;
+                      const info = URINE_LEVELS.find((x) => x.level === lvl);
+                      return info ? `${prefix}: Mức ${info.level} (${info.label} - ${info.note})` : `${prefix}: Mức ${lvl}`;
+                    }
+                    const total = Math.round(Number(ctx.parsed.y || 0));
+                    return `Tổng đi tiểu: ${total} lần (Sáng: ${urineMorningCounts[idx]} • Chiều: ${urineEveningCounts[idx]})`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              yUrineLevel: {
+                type: 'linear',
+                position: 'left',
+                min: 1,
+                max: 6,
+                grid: { color: gridColor },
+                ticks: {
+                  stepSize: 1,
+                  font: baseFont,
+                  color: urineMorningColor,
+                  callback: (v) => `M${v}`,
+                },
+              },
+              yUrineCount: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                suggestedMax: maxUrineCount + 2,
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  stepSize: 1,
+                  font: baseFont,
+                  color: dark ? '#38bdf8' : '#0284c7',
+                  callback: (v) => `${Math.round(Number(v))}l`,
+                },
+              },
+            },
+          },
+          plugins: [urineHydrationLinePlugin],
+        });
+
+        // 7. BIỂU ĐỒ TỔNG LƯỢNG NƯỚC UỐNG CẢ NGÀY (ML)
+        const validWaters = waterTotals.filter((v) => v > 0);
+        const waterAvg = validWaters.length
+          ? validWaters.reduce((a, b) => a + b, 0) / validWaters.length
+          : 0;
+        const waterBarBg = dark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(14, 165, 233, 0.48)';
+        const waterBarBorder = dark ? '#38bdf8' : '#0284c7';
+
+        chartInstances.water = new Chart(document.getElementById('waterChartCanvas'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Tổng lượng nước uống (ml)',
+                data: waterTotals,
+                backgroundColor: waterBarBg,
+                borderColor: waterBarBorder,
+                borderWidth: 1.6,
+                borderRadius: 8,
+                maxBarThickness: 38,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipTheme,
+                callbacks: {
+                  title: (items) => formatShortDate(dateList[items[0].dataIndex]),
+                  label: (ctx) => {
+                    const val = Math.round(Number(ctx.parsed.y || 0));
+                    if (val <= 0) return 'Nước uống: Chưa ghi nhận';
+                    if (waterAvg > 0) {
+                      const diff = Math.round(val - waterAvg);
+                      const diffTxt = diff === 0 ? 'bằng TB kỳ' : `${diff > 0 ? '+' : ''}${diff} ml so với TB`;
+                      return `Nước uống: ${val} ml (${diffTxt})`;
+                    }
+                    return `Nước uống: ${val} ml`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: baseFont, color: tickColor } },
+              y: {
+                beginAtZero: true,
+                suggestedMax: Math.max(500, Math.ceil((Math.max(0, ...waterTotals) + 100) / 100) * 100),
+                grid: { color: gridColor },
+                ticks: {
+                  font: baseFont,
+                  color: dark ? '#38bdf8' : '#0284c7',
+                  callback: (v) => `${Math.round(Number(v))} ml`,
+                },
+              },
+            },
+          },
+          plugins: [createWaterAvgLinePlugin(waterAvg)],
+        });
       }
 
-      function updateChartsKpis(weights, foodTotals, sleepTotals, fMorning, fAfternoon) {
+      function updateChartsKpis(weights, foodTotals, waterTotals, sleepTotals, fMorning, fAfternoon) {
         // Cân nặng mới nhất & tăng giảm trong kỳ
         const validWeights = weights.filter((v) => v !== null);
         const kpiW = document.getElementById('kpiWeightLatest');
@@ -3169,6 +3834,13 @@ NOTIFY pgrst, 'reload schema';`;
           ? `${formatCleanNumber(validFoods.reduce((a, b) => a + b, 0) / validFoods.length)} g`
           : '—';
         document.getElementById('kpiFoodDays').textContent = `${validFoods.length} ngày có ghi nhận`;
+
+        // Lượng nước uống trung bình
+        const validWaters = waterTotals.filter((v) => v > 0);
+        document.getElementById('kpiWaterAvg').textContent = validWaters.length
+          ? `${Math.round(validWaters.reduce((a, b) => a + b, 0) / validWaters.length)} ml`
+          : '—';
+        document.getElementById('kpiWaterDays').textContent = `${validWaters.length} ngày có ghi nhận`;
 
         // Giấc ngủ trung bình
         const validSleeps = sleepTotals.filter((v) => v !== null && v > 0);
@@ -3253,9 +3925,17 @@ NOTIFY pgrst, 'reload schema';`;
           const food = calcFoodStats(e);
           const sleep = calcSleepStats(e);
           const maxF = calcMaxForeheadTemp(e);
+          const waterNum = toNullableNum(e.waterMl);
 
           const stoolTxt = (e.stool.level || e.stool.count > 0) ? `M${e.stool.level || '—'} • ${e.stool.count}l` : '—';
-          const urineTxt = (e.urine.level || e.urine.count > 0) ? `M${e.urine.level || '—'} • ${e.urine.count}l` : '—';
+          const hasMorningUrine = e.urine.morning.level || e.urine.morning.count > 0;
+          const hasEveningUrine = e.urine.evening.level || e.urine.evening.count > 0;
+          const urineHtml = (hasMorningUrine || hasEveningUrine)
+            ? `<div class="space-y-0.5 text-xs leading-tight">
+                <div><span class="text-amber-700 font-semibold">S:</span> M${e.urine.morning.level || '—'} • ${e.urine.morning.count}l</div>
+                <div><span class="text-indigo-700 font-semibold">T:</span> M${e.urine.evening.level || '—'} • ${e.urine.evening.count}l</div>
+              </div>`
+            : '—';
           const fTempTxt = (e.tempForehead.morning || e.tempForehead.afternoon)
             ? `${e.tempForehead.morning || '—'} / ${e.tempForehead.afternoon || '—'}°C`
             : '—';
@@ -3272,10 +3952,11 @@ NOTIFY pgrst, 'reload schema';`;
               </td>
               <td class="py-3.5 px-3 font-bold text-[#0d9488] whitespace-nowrap">${e.weight ? escapeHtml(e.weight) + ' kg' : '—'}</td>
               <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${stoolTxt}</td>
-              <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${urineTxt}</td>
+              <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${urineHtml}</td>
               <td class="py-3.5 px-3 whitespace-nowrap ${tempCls}">${fTempTxt}</td>
               <td class="py-3.5 px-3 text-slate-700 whitespace-nowrap">${footTempTxt}</td>
               <td class="py-3.5 px-3 font-bold text-emerald-700 whitespace-nowrap">${formatCleanNumber(food.totalGrams)} g</td>
+              <td class="py-3.5 px-3 font-bold text-sky-700 whitespace-nowrap">${waterNum !== null && waterNum > 0 ? formatCleanNumber(waterNum) + ' ml' : '—'}</td>
               <td class="py-3.5 px-3 whitespace-nowrap">
                 <span class="font-bold text-indigo-700">${formatCleanNumber(sleep.total)}h</span>
                 <span class="text-[11px] text-slate-400">(${formatCleanNumber(sleep.day)}+${formatCleanNumber(sleep.night)})</span>
@@ -3297,9 +3978,14 @@ NOTIFY pgrst, 'reload schema';`;
           const food = calcFoodStats(e);
           const sleep = calcSleepStats(e);
           const maxF = calcMaxForeheadTemp(e);
+          const waterNum = toNullableNum(e.waterMl);
 
           const stoolTxt = (e.stool.level || e.stool.count > 0) ? `Mức ${e.stool.level || '—'} (${e.stool.count} lần)` : 'Chưa ghi';
-          const urineTxt = (e.urine.level || e.urine.count > 0) ? `Mức ${e.urine.level || '—'} (${e.urine.count} lần)` : 'Chưa ghi';
+          const hasMorningUrine = e.urine.morning.level || e.urine.morning.count > 0;
+          const hasEveningUrine = e.urine.evening.level || e.urine.evening.count > 0;
+          const urineTxt = (hasMorningUrine || hasEveningUrine)
+            ? `S: M${e.urine.morning.level || '—'} (${e.urine.morning.count}l) • T: M${e.urine.evening.level || '—'} (${e.urine.evening.count}l)`
+            : 'Chưa ghi';
           const fTempTxt = (e.tempForehead.morning || e.tempForehead.afternoon)
             ? `S: ${e.tempForehead.morning || '—'} • C: ${e.tempForehead.afternoon || '—'}°C`
             : 'Chưa ghi';
@@ -3314,7 +4000,7 @@ NOTIFY pgrst, 'reload schema';`;
                 ${maxF >= 37.5 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${maxF >= 38.5 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">Trán ${formatCleanNumber(maxF)}°C</span>` : ''}
               </div>
 
-              <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                 <div class="rounded-xl bg-[#f0fdfa] border border-teal-100 py-2 px-1">
                   <p class="text-[10px] font-medium text-teal-800">Cân nặng</p>
                   <p class="text-sm font-extrabold text-[#0d9488]">${e.weight ? escapeHtml(e.weight) + ' kg' : '—'}</p>
@@ -3323,13 +4009,17 @@ NOTIFY pgrst, 'reload schema';`;
                   <p class="text-[10px] font-medium text-emerald-800">Tổng ăn</p>
                   <p class="text-sm font-extrabold text-emerald-700">${formatCleanNumber(food.totalGrams)} g</p>
                 </div>
+                <div class="rounded-xl bg-sky-50 border border-sky-100 py-2 px-1">
+                  <p class="text-[10px] font-medium text-sky-800">Nước uống</p>
+                  <p class="text-sm font-extrabold text-sky-700">${waterNum !== null && waterNum > 0 ? formatCleanNumber(waterNum) + ' ml' : '—'}</p>
+                </div>
                 <div class="rounded-xl bg-indigo-50 border border-indigo-100 py-2 px-1">
                   <p class="text-[10px] font-medium text-indigo-800">Tổng ngủ</p>
                   <p class="text-sm font-extrabold text-indigo-700">${formatCleanNumber(sleep.total)}h</p>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
                 <div><span class="text-slate-400">Phân:</span> <strong class="text-slate-700">${stoolTxt}</strong></div>
                 <div><span class="text-slate-400">Tiểu:</span> <strong class="text-slate-700">${urineTxt}</strong></div>
                 <div><span class="text-slate-400">Trán:</span> <strong class="text-slate-700">${fTempTxt}</strong></div>
@@ -3355,7 +4045,10 @@ NOTIFY pgrst, 'reload schema';`;
         const food = calcFoodStats(entry);
         const sleep = calcSleepStats(entry);
         const stoolInfo = STOOL_LEVELS.find((x) => x.level === entry.stool.level);
-        const urineInfo = URINE_LEVELS.find((x) => x.level === entry.urine.level);
+        const urineMorningInfo = URINE_LEVELS.find((x) => x.level === entry.urine.morning.level);
+        const urineEveningInfo = URINE_LEVELS.find((x) => x.level === entry.urine.evening.level);
+        const urineTotal = calcUrineTotalCount(entry);
+        const waterNum = toNullableNum(entry.waterMl);
 
         const lines = [];
         lines.push(`NHẬT KÝ THEO DÕI BÉ - ${formatVietnameseDate(dateStr).toUpperCase()}`);
@@ -3364,12 +4057,14 @@ NOTIFY pgrst, 'reload schema';`;
         lines.push('');
         lines.push('1. DẤU HIỆU CƠ THỂ');
         lines.push(`- Khuôn phân: ${stoolInfo ? `Mức ${stoolInfo.level} (${stoolInfo.label})` : 'Chưa ghi'} | Số lần: ${entry.stool.count}`);
-        lines.push(`- Nước tiểu: ${urineInfo ? `Mức ${urineInfo.level} (${urineInfo.label})` : 'Chưa ghi'} | Số lần: ${entry.urine.count}`);
+        lines.push(`- Nước tiểu (Tổng: ${urineTotal} lần):`);
+        lines.push(`  • Buổi sáng: ${urineMorningInfo ? `Mức ${urineMorningInfo.level} (${urineMorningInfo.label})` : 'Chưa ghi'} | ${entry.urine.morning.count} lần`);
+        lines.push(`  • Buổi chiều: ${urineEveningInfo ? `Mức ${urineEveningInfo.level} (${urineEveningInfo.label})` : 'Chưa ghi'} | ${entry.urine.evening.count} lần`);
         lines.push(`- Nhiệt độ trán: Sáng ${entry.tempForehead.morning || '—'}°C | Chiều ${entry.tempForehead.afternoon || '—'}°C`);
         lines.push(`- Nhiệt độ chân: Sáng ${entry.tempFoot.morning || '—'}°C | Chiều ${entry.tempFoot.afternoon || '—'}°C`);
 
         lines.push('');
-        lines.push(`2. LƯỢNG ĂN THEO THỰC ĐƠN (Tổng: ${formatCleanNumber(food.totalGrams)} g)`);
+        lines.push(`2. LƯỢNG ĂN THEO THỰC ĐƠN (Tổng ăn: ${formatCleanNumber(food.totalGrams)} g | Nước uống: ${waterNum !== null && waterNum > 0 ? formatCleanNumber(waterNum) + ' ml' : 'Chưa ghi'})`);
         MEAL_SLOTS.forEach((slot) => {
           const rows = (entry.meals[slot.key] || []).filter((r) => r.name.trim() !== '' || toNum(r.grams) > 0);
           const subtotal = calcMealTotal(entry, slot.key);
@@ -3382,6 +4077,7 @@ NOTIFY pgrst, 'reload schema';`;
             lines.push(`- ${slot.label}: —`);
           }
         });
+        lines.push(`- Tổng lượng nước uống cả ngày: ${waterNum !== null && waterNum > 0 ? formatCleanNumber(waterNum) + ' ml' : 'Chưa ghi'}`);
 
         lines.push('');
         lines.push(`3. SỐ GIỜ NGỦ (Tổng: ${formatCleanNumber(sleep.total)} giờ)`);
@@ -3435,11 +4131,13 @@ NOTIFY pgrst, 'reload schema';`;
         const headers = [
           'Ngày', 'Cân nặng (kg)',
           'Khuôn phân - Mức (1-7)', 'Khuôn phân - Số lần',
-          'Nước tiểu - Mức (1-6)', 'Nước tiểu - Số lần',
+          'Nước tiểu Sáng - Mức (1-6)', 'Nước tiểu Sáng - Số lần',
+          'Nước tiểu Chiều - Mức (1-6)', 'Nước tiểu Chiều - Số lần',
+          'Tổng số lần đi tiểu',
           'Nhiệt độ trán Sáng (°C)', 'Nhiệt độ trán Chiều (°C)',
           'Nhiệt độ chân Sáng (°C)', 'Nhiệt độ chân Chiều (°C)',
-          'Sáng (g)', 'Xế 1 (g)', 'Trưa (g)', 'Xế 2 (g)', 'Dặm (g)', 'Tối (g)',
-          'Tổng lượng ăn (g)', 'Chi tiết thực đơn',
+          'Sáng (g)', 'Xế 1 (g)', 'Trưa (g)', 'Xế 2 (g)', 'Tối (g)', 'Dặm (g)',
+          'Tổng lượng ăn (g)', 'Tổng lượng nước uống (ml)', 'Chi tiết thực đơn',
           'Ngủ ban ngày (giờ)', 'Ngủ ban đêm (giờ)', 'Tổng giờ ngủ (giờ)',
           'Ghi chú',
         ];
@@ -3459,16 +4157,19 @@ NOTIFY pgrst, 'reload schema';`;
           return [
             dateStr, e.weight || '',
             e.stool.level || '', e.stool.count,
-            e.urine.level || '', e.urine.count,
+            e.urine.morning.level || '', e.urine.morning.count,
+            e.urine.evening.level || '', e.urine.evening.count,
+            calcUrineTotalCount(e),
             e.tempForehead.morning || '', e.tempForehead.afternoon || '',
             e.tempFoot.morning || '', e.tempFoot.afternoon || '',
             formatCleanNumber(calcMealTotal(e, 'sang')),
             formatCleanNumber(calcMealTotal(e, 'xe1')),
             formatCleanNumber(calcMealTotal(e, 'trua')),
             formatCleanNumber(calcMealTotal(e, 'xe2')),
-            formatCleanNumber(calcMealTotal(e, 'dam')),
             formatCleanNumber(calcMealTotal(e, 'toi')),
+            formatCleanNumber(calcMealTotal(e, 'dam')),
             formatCleanNumber(food.totalGrams),
+            e.waterMl || '',
             mealDetails,
             formatCleanNumber(sleep.day),
             formatCleanNumber(sleep.night),
@@ -3603,7 +4304,7 @@ NOTIFY pgrst, 'reload schema';`;
           currentEntry.notes = e.target.value;
         });
 
-        // --- KHUÔN PHÂN & NƯỚC TIỂU ---
+        // --- KHUÔN PHÂN & NƯỚC TIỂU (BUỔI SÁNG & BUỔI CHIỀU) ---
         document.getElementById('stoolLevelGroup').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-stool-level]');
           if (!btn) return;
@@ -3612,12 +4313,15 @@ NOTIFY pgrst, 'reload schema';`;
           renderStoolSelector();
         });
 
-        document.getElementById('urineLevelGroup').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-urine-level]');
-          if (!btn) return;
-          const lvl = Number(btn.dataset.urineLevel);
-          currentEntry.urine.level = currentEntry.urine.level === lvl ? null : lvl;
-          renderUrineSelector();
+        ['morning', 'evening'].forEach((period) => {
+          const groupId = period === 'morning' ? 'urineMorningLevelGroup' : 'urineEveningLevelGroup';
+          document.getElementById(groupId).addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-urine-level]');
+            if (!btn) return;
+            const lvl = Number(btn.dataset.urineLevel);
+            currentEntry.urine[period].level = currentEntry.urine[period].level === lvl ? null : lvl;
+            renderUrineSelector(period);
+          });
         });
 
         document.querySelectorAll('[data-step-target]').forEach((btn) => {
@@ -3628,15 +4332,22 @@ NOTIFY pgrst, 'reload schema';`;
             const nextVal = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
             input.value = nextVal;
             if (targetId === 'stoolCountInput') currentEntry.stool.count = nextVal;
-            if (targetId === 'urineCountInput') currentEntry.urine.count = nextVal;
+            if (targetId === 'urineMorningCountInput') currentEntry.urine.morning.count = nextVal;
+            if (targetId === 'urineEveningCountInput') currentEntry.urine.evening.count = nextVal;
+            updateDailySummaryDisplays();
           });
         });
 
         document.getElementById('stoolCountInput').addEventListener('input', (e) => {
           currentEntry.stool.count = Math.max(0, parseInt(e.target.value, 10) || 0);
         });
-        document.getElementById('urineCountInput').addEventListener('input', (e) => {
-          currentEntry.urine.count = Math.max(0, parseInt(e.target.value, 10) || 0);
+        document.getElementById('urineMorningCountInput').addEventListener('input', (e) => {
+          currentEntry.urine.morning.count = Math.max(0, parseInt(e.target.value, 10) || 0);
+          updateDailySummaryDisplays();
+        });
+        document.getElementById('urineEveningCountInput').addEventListener('input', (e) => {
+          currentEntry.urine.evening.count = Math.max(0, parseInt(e.target.value, 10) || 0);
+          updateDailySummaryDisplays();
         });
 
         // --- NHIỆT ĐỘ TRÁN & CHÂN ---
@@ -3704,6 +4415,22 @@ NOTIFY pgrst, 'reload schema';`;
             renderMealsSection();
             updateDailySummaryDisplays();
           }
+        });
+
+        // --- TỔNG LƯỢNG NƯỚC UỐNG CẢ NGÀY (ML) ---
+        document.getElementById('waterMlInput').addEventListener('input', (e) => {
+          currentEntry.waterMl = e.target.value;
+          updateDailySummaryDisplays();
+        });
+        document.querySelectorAll('[data-water-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const delta = parseInt(btn.dataset.waterStep, 10);
+            const input = document.getElementById('waterMlInput');
+            const nextVal = Math.min(5000, Math.max(0, Math.round(toNum(input.value) + delta)));
+            input.value = nextVal === 0 ? '' : String(nextVal);
+            currentEntry.waterMl = input.value;
+            updateDailySummaryDisplays();
+          });
         });
 
         // --- SỐ GIỜ NGỦ ---
